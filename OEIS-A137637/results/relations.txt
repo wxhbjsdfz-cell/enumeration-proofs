@@ -1,0 +1,28 @@
+r=4 d=3 size=20x20 omit=None det_mod_101=29
+r=6 d=1 size=14x14 omit=None det_mod_101=92
+r=5 d=2 size=17x18 omit=17 det_mod_101=72
+r=4 d=4 dimension=1
+  coefficients in ascending powers of n, one list per lag
+  p_0 = [12, -24, -3, 4, -1]
+  p_1 = [32, 23, 29, -15, 3]
+  p_2 = [4, 92, 86, -54, 12]
+  p_3 = [-46, 2, 102, -54, 12]
+  p_4 = [-24, -20, 42, -18, 4]
+r=5 d=2 dimension=1
+  coefficients in ascending powers of n, one list per lag
+  p_0 = [48, -122, -73]
+  p_1 = [422, 368, 140]
+  p_2 = [604, 126, 1113]
+  p_3 = [488, -2100, 1824]
+  p_4 = [1164, -2784, 1240]
+  p_5 = [630, -1042, 316]
+r=7 d=1 dimension=1
+  coefficients in ascending powers of n, one list per lag
+  p_0 = [2, 1]
+  p_1 = [-3, -5]
+  p_2 = [-16, -10]
+  p_3 = [-58, 22]
+  p_4 = [-168, 74]
+  p_5 = [-232, 80]
+  p_6 = [-148, 40]
+  p_7 = [-36, 8]

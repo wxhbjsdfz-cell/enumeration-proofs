@@ -1,0 +1,485 @@
+\def\Problem{A360279}
+\input{layout.tex}
+\newcommand{\ph}{\Phi}
+\newcommand{\up}[2]{(#1)^{\overline{#2}}}
+\newcommand{\dn}[2]{(#1)_{\underline{#2}}}
+\newcommand{\W}[3]{W_{#1,#2,#3}}
+\newcommand{\nz}{\mathbb Z_{\ge0}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\e}{\mathrm e}
+\newcommand{\nr}[1]{\lVert #1\rVert_\eta}
+\newcommand{\eps}{\varepsilon}
+\begin{document}
+\heading
+\key{Abstract}{摘要}
+\bi{Seven integer sequences defined by different coefficient equations appear to have the same exponential rate after division by $n!$. We prove that their common rate is the positive solution of $d\log d=\exp(1/d)$, as conjectured by Le Duy Phuc. The argument works for every fixed integer shift $s\ge-1$. It also gives a closed formula for the power of $n$ observed numerically by Vaclav Kotesovec, a positive leading amplitude, and an expansion to arbitrary algebraic order. The proof passes through a recurrence with nonnegative weights and a discrete renewal equation whose row sums differ from one by $O(n^{-2})$.}
+{七个由不同系数方程定义的整数数列，除以 $n!$ 后似乎具有相同的指数增长率。本文证明该增长率为 $d\log d=\exp(1/d)$ 的唯一正解，从而回答 Le Duy Phuc 提出的猜想。证明适用于任意固定整数 $s\ge-1$。我们还给出 Vaclav Kotesovec 通过数值计算观察到的幂指数的闭式，证明首项常数为正，并得到任意阶的逆幂渐近展开。证明的关键是构造具有非负权重的递推式，再控制离散更新方程中的误差。}
+
+\sect{1\quad The common constant}{1\quad 共同常数}
+\bi{Fix an integer $s\ge-1$. Let $A=A_s=\sum_{n\ge0}a_nx^n$ be determined by Paul D. Hanna's equations [1], with $a_0=1$ and}
+{固定整数 $s\ge-1$。设 $A=A_s=\sum_{n\ge0}a_nx^n$ 由 Paul D. Hanna 的方程 [1] 定义，其中 $a_0=1$ 且}
+\begin{equation}
+ [x^n]A(x)^{n+1}=[x^n]\bigl(1+xA(x)^{n+s}\bigr)^{n+1},
+ \qquad n\ge1 .\label{def}
+\end{equation}
+\bi{Only the left side involves $a_n$, with multiplier $n+1$. This gives a unique formal series. We use no analytic convergence assumption on $A$. For $s=-1,0,\ldots,5$, the entries in [1] are the seven sequences referenced by \oeis{A360279} [2].}
+{只有左端含 $a_n$，系数为 $n+1$。因此形式幂级数唯一确定，无需假设 $A$ 解析收敛。取 $s=-1,0,\ldots,5$，即得 \oeis{A360279} [2] 所列的七个数列。}
+
+\bi{Put $T(z)=z\e^z$, $\ph(z)=z\exp(T(z))$, and let $\rho$ be the unique positive solution of $\ph(\rho)=1$. Write $d=1/\rho$, $T=T(\rho)$ and $\mu=\rho\ph'(\rho)=1+(1+\rho)T$. Define}
+{设 $T(z)=z\e^z$，$\ph(z)=z\exp(T(z))$，$\rho$ 是 $\ph(\rho)=1$ 的唯一正解。记 $d=1/\rho$，$T=T(\rho)$，$\mu=\rho\ph'(\rho)=1+(1+\rho)T$。定义}
+\begin{equation}
+ \alpha_s=\frac{s(1+\rho)+\bigl(1+(s+3)\rho(1+\rho)\bigr)T+
+ (\rho+\rho^2/2)T^2}{\mu}. \label{alpha}
+\end{equation}
+
+\key{Theorem}{定理}
+\bi{For every such fixed $s$ there are constants $K_s>0$ and $b_{s,j}^*$ such that for each fixed integer $J\ge0$,}
+{对于上述每个固定的 $s$，存在常数 $K_s>0$ 及 $b_{s,j}^*$，使得对每个固定整数 $J\ge0$ 都有}
+\begin{equation}
+ a_n=K_s n!d^n n^{\alpha_s}
+ \left(1+\sum_{j=1}^J \frac{b_{s,j}^*}{n^j}+O_{s,J}(n^{-J-1})\right).
+ \label{main}
+\end{equation}
+\bi{In particular, the coefficients are eventually positive and}
+{特别地，数列从某一项起恒正，且}
+\begin{equation}
+ \lim_{n\to\infty}\left(\frac{a_n}{n!}\right)^{1/n}
+ =d=2.1246065836242897918\ldots,\qquad d\log d=\e^{1/d} .\label{limit}
+\end{equation}
+\bi{Indeed $\ph$ increases from zero to infinity on the positive axis. Taking logarithms at $\rho$ proves the equation for $d$ and its uniqueness.}
+{事实上，$\ph$ 在正半轴从零严格递增至无穷。在 $\rho$ 处取对数即得 $d$ 的方程及解的唯一性。}
+
+\newpage
+\sect{2\quad Changing the unknown series}{2\quad 变换未知级数}
+\bi{There are two obstacles to reading a growth law from \eqref{def}. Isolating $a_n$ causes cancellations, and the exponents of $A$ grow with $n$. We first make the cancellations local to each ordered composition. A second step will isolate its largest part.}
+{直接从式 \eqref{def} 读出增长律有两个困难。解出 $a_n$ 时出现正负相消，而 $A$ 的幂次又随 $n$ 增长。先把相消限制在每个有序分拆内部，再把分拆中最大的部分分离出来。}
+
+\bi{Set $y=x/A(x)$, invert to get $x=yB(y)$, and put}
+{令 $y=x/A(x)$，反演得到 $x=yB(y)$，并设}
+\[
+ B(y)=A(x(y))=\sum_{n\ge0} b_n y^n,\qquad
+ C(y)=1-\frac1{B(y)}=\sum_{n\ge1}c_n y^n .
+\]
+\bi{The identity for $B$ is recorded by Hanna [1]. For clarity, Lagrange inversion [3] gives}
+{Hanna 在 [1] 中已经写出了 $B$ 的关系式。为便于核查，由拉格朗日反演公式 [3] 可得}
+\begin{equation}
+ b_n=[y^{n+1}]x(y)=\frac1{n+1}[x^n]A^{n+1}
+ =1+\sum_{k=1}^{n-1}\frac{\binom{n+1}{k}}{n+1}
+       [x^{n-k}]A^{k(n+s)}
+ \quad(n\ge1).\label{b}
+\end{equation}
+\bi{The $1$ comes from $k=n$, including $n=1,s=-1$. To evaluate the other terms use $y=x/B(y)$. For $m=n-k>0$, $q=k(n+s)$ and $D=q-m=(k-1)n+k(s+1)$,}
+{常数 $1$ 来自 $k=n$，也包括 $n=1,s=-1$ 的情况。对其他项使用 $y=x/B(y)$。设 $m=n-k>0$，$q=k(n+s)$，$D=q-m=(k-1)n+k(s+1)$。于是}
+\begin{align*}
+ [x^m]A^q
+ &=\frac q m[y^{m-1}]B^{D-1}B'
+ =\frac q m[y^{m-1}](1-C)^{-D-1} C'\\
+ &=q\sum_{j=1}^m\frac{\up{D+1}{j-1}}{j!}[y^m]C^j .
+\end{align*}
+\bi{Here $\up{u}{v}=\prod_{i=0}^{v-1}(u+i)$, and we used $C^{j-1}C'=(C^j)'/j$. This derivation also covers $D=0$. Define}
+{其中 $\up{u}{v}=\prod_{i=0}^{v-1}(u+i)$。上式用到 $C^{j-1}C'=(C^j)'/j$，也适用于 $D=0$。令}
+\begin{equation}
+ \W{n}{k}{j}=(n+s)\binom n{k-1}\frac{\up{D+1}{j-1}}{j!},
+ \qquad 1\le k<n,\quad 1\le j\le n-k .\label{W}
+\end{equation}
+\bi{Since $k\binom{n+1}{k}/(n+1)=\binom n{k-1}$, we have}
+{由 $k\binom{n+1}{k}/(n+1)=\binom n{k-1}$ 得}
+\begin{equation}
+ b_n=1+\sum_{k=1}^{n-1}\sum_{j=1}^{n-k}\W{n}{k}{j}[y^{n-k}]C^j .
+ \label{brecur}
+\end{equation}
+\bi{For use at the very end, the same inversion gives $a_1=1$ and, for $n\ge2$,}
+{为在最后恢复原数列，再用同一反演公式可得 $a_1=1$，且对 $n\ge2$ 有}
+\begin{equation}
+ a_n=\frac{[y^n](1-C)^{n-1}}{1-n}
+ =\sum_{t=0}^{n-2}\frac{(-1)^t}{t+1}\binom{n-2}t[y^n]C^{t+1} .
+ \label{back}
+\end{equation}
+\bi{The first equality follows from $[x^n]B(y(x))=[y^{n-1}]B'B^{-n}/n$.}
+{第一步等式来自 $[x^n]B(y(x))=[y^{n-1}]B'B^{-n}/n$。}
+
+\newpage
+\sect{3\quad Removing cancellations}{3\quad 消除相消带来的困难}
+\bi{Let $\mathbf i=(i_1,\ldots,i_j)$ run over ordered compositions of $n-k$ into $j$ positive parts. Define}
+{令 $\mathbf i=(i_1,\ldots,i_j)$ 遍历把 $n-k$ 写成 $j$ 个正整数之和的全部有序分拆，定义}
+\begin{equation}
+ V_{n,k}(\mathbf i)=\W{n}{k}{j}-
+ \begin{cases}
+ 1,&j=1,\\[2pt]
+ \displaystyle\frac1j\sum_{u=1}^j\W{n-i_u}{k}{j-1},&j\ge2.
+ \end{cases}\label{V}
+\end{equation}
+\key{Lemma 1}{引理 1}
+\bi{For every $n\ge1$,}
+{对每个 $n\ge1$ 有}
+\begin{equation}
+ c_n=1+\sum_{k=1}^{n-1}\ \sum_{\mathbf i:\,\sum i_u=n-k}
+ V_{n,k}(\mathbf i)\prod_{u=1}^j c_{i_u},
+ \qquad 0\le V_{n,k}(\mathbf i)\le\W{n}{k}{j} . \label{c}
+\end{equation}
+\bi{In particular $c_1=1$, $c_2=s+2$ and $c_n\ge1$.}
+{特别地，$c_1=1$，$c_2=s+2$，且 $c_n\ge1$。}
+
+\key{Proof}{证明}
+\bi{From $B(1-C)=1$ we have $c_n=b_n-\sum_{i=1}^{n-1}c_i b_{n-i}$. Inserting \eqref{brecur}, the subtracted constants give $-1$ in the weight for $j=1$ with $k=n-i$. In every other subtracted term the extra part $i$ is initially first. Averaging over its $j$ possible positions leaves the total unchanged by permutation symmetry of the sum and gives \eqref{V}.}
+{由 $B(1-C)=1$ 得 $c_n=b_n-\sum_{i=1}^{n-1}c_i b_{n-i}$。代入式 \eqref{brecur}，被减去的各个常数项在 $k=n-i,j=1$ 的权重中贡献 $-1$。在其余被减项中，额外的部分 $i$ 起初处于首位。由于遍历了全部有序分拆，按这个部分在 $j$ 个位置上的取法取平均并不改变总和，从而得到式 \eqref{V}。}
+
+\bi{For $j=1$ the original weight is at least one. For $j\ge2$ and $D\ge1$, $W$ is nondecreasing in its first index with $k,j$ fixed, and}
+{当 $j=1$ 时原权重至少为一。当 $j\ge2$ 且 $D\ge1$ 时，固定 $k,j$ 后 $W$ 随第一个下标单调不减，而且}
+\[
+ \W{n}{k}{j}/\W{n}{k}{j-1}=(D+j-1)/j\ge1 .
+\]
+\bi{The only exception to this comparison is $k=1,s=-1$. In that case $\W{n}{1}{j}=(n-1)/j$ and}
+{上述比较唯一的例外是 $k=1,s=-1$。此时 $\W{n}{1}{j}=(n-1)/j$，且}
+\[
+ \frac1j\sum_{u=1}^j\frac{n-i_u-1}{j-1}=\frac{n-1}{j}
+ \qquad\left(\sum i_u=n-1\right).
+\]
+\bi{Thus the adjusted weight vanishes in this case for $j\ge2$. All deductions are nonnegative. The initial values and the lower bound follow by induction.}
+{所以在这个例外中，$j\ge2$ 时修正后的权重恰为零。各个扣除项本身均非负。初值和下界由归纳立即得到。}\finish
+
+\key{Integrality}{整数性}
+\bi{For completeness, suppose $a_i$ are integers for $i<n$. In the summand indexed by $k$ in \eqref{b}, put $m=n-k$, $q=k(n+s)$. For any prime $p\mid n+1$ which divides $k$, we have $p\nmid m$, and $m[x^m]A^q=q[x^{m-1}]A^{q-1}A'$. Thus the coefficient is divisible by the $p$-part of $k$. Together with $k\binom{n+1}k=(n+1)\binom n{k-1}$ this makes $b_n$ integral. The inverse of $yB(y)=y+O(y^2)$ has integral coefficients through the required order by substitution, hence so does $A=B(y(x))$.}
+{为完整起见，假设 $i<n$ 时 $a_i$ 均为整数。在式 \eqref{b} 求和项中置 $m=n-k$，$q=k(n+s)$。若素数 $p$ 同时整除 $n+1$ 和 $k$，则 $p\nmid m$。由 $m[x^m]A^q=q[x^{m-1}]A^{q-1}A'$ 知该系数可被 $k$ 中的全部 $p$ 因子整除。结合 $k\binom{n+1}k=(n+1)\binom n{k-1}$ 得 $b_n$ 为整数。逐次代入可知 $yB(y)=y+O(y^2)$ 的反函数在所需阶数内系数均为整数，因此 $A=B(y(x))$ 也如此。}
+
+\newpage
+\sect{4\quad A bound for all ordered compositions}{4\quad 有序分拆的一致估计}
+\bi{Mark the first largest part of a composition. Suppose there are $t+1$ parts of total $M+t$. In their original order write the other parts as $1+e_1,\ldots,1+e_t$, with $\ell=\sum e_i$. The marked part is $M-\ell$. In particular $M-\ell\ge1+e_i$ for every $i$. A composition of all ones is included by this convention.}
+{在每个有序分拆中，标记第一个达到最大值的部分。设共有 $t+1$ 个部分，总和为 $M+t$。将其余各部分按原有顺序写成 $1+e_1,\ldots,1+e_t$，其中 $\ell=\sum e_i$。则被标记部分为 $M-\ell$，从而对每个 $i$ 都有 $M-\ell\ge1+e_i$。全由一组成的分拆也适用这一约定。}
+
+\key{Lemma 2}{引理 2}
+\bi{For $0<q<4$ and any fixed integer $L\ge0$, some $F=F(q,L)\ge1$ satisfies, for all $M\ge1$ and $t\ge0$,}
+{给定 $0<q<4$ 及任意固定整数 $L\ge0$，存在 $F=F(q,L)\ge1$，使得对全部 $M\ge1$ 及 $t\ge0$ 有}
+\begin{equation}
+ \sum_{\substack{\mathbf e\in\nz^t,\ \ell\ge L\\
+        M-\ell\ge1,\ M-\ell\ge1+e_i\ (\forall i)}}
+ q^\ell\,\frac{(M-\ell)!}{M!}\prod_{i=1}^t(e_i+1)!
+ \ \le\ F^{t+1} M^{-L}. \label{tail}
+\end{equation}
+\bi{The empty tuple has $\ell=0$. The bound also holds with $q$ replaced by any slightly larger number below four, a fact used to absorb powers of $1+\ell$.}
+{空元组对应 $\ell=0$。把 $q$ 略微增大但仍保持小于四时结论依旧成立，这可用于吸收 $1+\ell$ 的固定次幂。}
+
+\key{Proof}{证明}
+\bi{For $t=0$ the assertion is immediate. Set $S_i=M-\sum_{u<i}e_u$. Then $S_i\ge2e_i+1$ and $S_i\ge M-\ell\ge M/(t+1)$, the last inequality using maximality. Each summand factors exactly as}
+{当 $t=0$ 时结论显然。置 $S_i=M-\sum_{u<i}e_u$。由最大性，$S_i\ge2e_i+1$ 且 $S_i\ge M-\ell\ge M/(t+1)$。每个求和项恰好分解成}
+\[
+ \prod_{i=1}^{t}\frac{(e_i+1)q^{e_i}}{\binom{S_i}{e_i}} .
+\]
+\bi{If $\ell\ge L$, choose integers $0\le a_i\le e_i$ summing to $L$, for instance greedily in order. With $S=S_i$, $e=e_i$, $a=a_i$ and the falling factorial $\dn{S}{a}=S(S-1)\cdots(S-a+1)$,}
+{若 $\ell\ge L$，可依次选取整数 $0\le a_i\le e_i$ 使 $\sum a_i=L$。写 $S=S_i$，$e=e_i$，$a=a_i$，下降阶乘记作 $\dn{S}{a}=S(S-1)\cdots(S-a+1)$，则}
+\[
+ \binom Se^{-1}
+ =\frac{\dn{e}{a}}{\dn{S}{a}}\binom{S-a}{e-a}^{-1}
+ \le \left(\frac{2(e+1)}{S}\right)^a\frac{2e+1}{4^{e-a}} .
+\]
+\bi{Indeed, $S-a\ge2(e-a)$ and $\binom{2b}{b}\ge4^b/(2b+1)$ by taking the largest summand in $(1+1)^{2b}$. Multiplication bounds the left side of \eqref{tail} by}
+{这是因为 $S-a\ge2(e-a)$，又由 $(1+1)^{2b}$ 的最大一项得 $\binom{2b}{b}\ge4^b/(2b+1)$。相乘后，式 \eqref{tail} 左边不超过}
+\[
+ \left(\frac{8(t+1)}{M}\right)^L
+ \left(\sum_{e\ge0}(e+1)^{L+1}(2e+1)(q/4)^e\right)^t .
+\]
+\bi{The series converges and the remaining polynomial in $t$ is bounded by an exponential. No factor of $t!$ has been used to sort the small parts.}
+{级数收敛，剩下关于 $t$ 的多项式也可用指数函数控制。这里保持小部分的原始顺序，因而没有引入 $t!$ 因子。}\finish
+
+\newpage
+\sect{5\quad A recurrence indexed by the largest part}{5\quad 按最大部分重组递推式}
+\bi{For $R>0$, $\beta\in\mathbb R$ and $n\ge1$ put $w_n=R^n n!\, n^\beta$ and $u_n=c_n/w_n$. In \eqref{c} use the notation}
+{对 $R>0$，$\beta\in\mathbb R$ 及 $n\ge1$，令 $w_n=R^n n!\, n^\beta$，$u_n=c_n/w_n$。在式 \eqref{c} 中采用记号}
+\[
+ h=k-1,\quad t=j-1,\quad r=1+h+t,\quad M=n-r.
+\]
+\bi{The marked maximum is $m=M-\ell$, so the lag is $b=n-m=r+\ell$. Leave $u_m$ as the only factor to be iterated. This defines an exact nonnegative array $p_{n,b}=p_{n,b}(R,\beta)$ through}
+{被标记的最大部分为 $m=M-\ell$，故滞后量为 $b=n-m=r+\ell$。只把 $u_m$ 留作递推因子。这样得到精确的非负系数阵列 $p_{n,b}=p_{n,b}(R,\beta)$，满足}
+\begin{equation}
+ u_n=w_n^{-1}+\sum_{b=1}^{n-1}p_{n,b}u_{n-b}.
+ \label{renew}
+\end{equation}
+\bi{Specifically, each composition contributes $V_{n,k}(\mathbf i)(w_m/w_n)\prod_{i=1}^t c_{1+e_i}$ to $p_{n,b}$. Set all other entries to zero. The weights depend on smaller $c_i$, for which we only use previously established bounds.}
+{具体地说，每个分拆对 $p_{n,b}$ 贡献 $V_{n,k}(\mathbf i)(w_m/w_n)\prod_{i=1}^t c_{1+e_i}$，其余位置补零。这里系数可以依赖实际的较小下标的 $c_i$，下文只使用对它们已经证明的界。}
+
+\key{Lemma 3}{引理 3}
+\bi{Suppose $c_i\le K H^{i-1}i!$ for $i<n$, where $K,H>0$ and $H/R<4$. For some $\eta>1$ independent of $L$, the total contribution at given $h,t$ with $\ell\ge L$, multiplied termwise by $\eta^b$, is at most}
+{设对 $i<n$ 有 $c_i\le K H^{i-1}i!$，其中 $K,H>0$ 且 $H/R<4$。存在与 $L$ 无关的 $\eta>1$，使得固定 $h,t$ 后，取 $\ell\ge L$ 的各项分别乘以 $\eta^b$ 再求和，结果不超过}
+\begin{equation}
+ \frac{F^r(h+1)^t}{h!\,t!\,R^r}\,(n-r)^{-L},
+ \label{major}
+\end{equation}
+\bi{where $F$ depends only on $s,\beta,K,L,H/R$ and the chosen $\eta$.}
+{其中 $F$ 只依赖于 $s,\beta,K,L,H/R$ 和选定的 $\eta$。}
+
+\key{Proof}{证明}
+\bi{There are at most $t+1$ possible positions for the marked part. By \eqref{W}, as $r\le n-1$ and $D+t\le(h+1)n+(h+1)(s+1)+n$,}
+{标记位置至多有 $t+1$ 种。由式 \eqref{W}、$r\le n-1$ 及 $D+t\le(h+1)n+(h+1)(s+1)+n$ 有}
+\[
+ (t+1)\W{n}{k}{t+1}\le F_0^r n^r (h+1)^t/(h!\,t!).
+\]
+\bi{The remaining factors are bounded by}
+{其余因子的上界为}
+\[
+ R^{-r}\frac{M!}{n!}\left(\frac{m}{n}\right)^\beta K^t
+ (H/R)^\ell \frac{(M-\ell)!}{M!}\prod_i(1+e_i)! .
+\]
+\bi{Now $n^r M!/n!\le\e^r$ by summing $\log(n/j)$ over $M<j\le n$ and bounding by its integral on $[M,n]$. Also $(m/n)^\beta\le(1+b)^{|\beta|}$. Choose $1<\eta<\eta'<4R/H$ and bound $\eta^b(1+b)^{|\beta|}$ by a constant times $(\eta')^b$. Apply Lemma 2 with $q=\eta'H/R$.}
+{把 $\log(n/j)$ 在 $M<j\le n$ 上的和用区间 $[M,n]$ 上的积分控制，得 $n^r M!/n!\le\e^r$。另有 $(m/n)^\beta\le(1+b)^{|\beta|}$。取 $1<\eta<\eta'<4R/H$，则 $\eta^b(1+b)^{|\beta|}$ 至多为常数乘 $(\eta')^b$。在引理 2 中取 $q=\eta'H/R$ 即得结论。}\finish
+
+\key{Example}{例}
+\bi{For $n=13$, $k=2$ and $\mathbf i=(2,7,1,1)$ we have $h=1$, $t=3$, $r=5$ and $M=8$. Removing the marked $7$ gives $\mathbf e=(1,0,0)$, so $\ell=1$ and $b=6$. This composition contributes $V_{13,2}(\mathbf i)c_2 w_7/w_{13}$ to the coefficient of $u_7$.}
+{若 $n=13$，$k=2$，$\mathbf i=(2,7,1,1)$，则 $h=1$，$t=3$，$r=5$，$M=8$。去掉标记的 $7$ 后得 $\mathbf e=(1,0,0)$，故 $\ell=1$，$b=6$。这个分拆对 $u_7$ 的系数贡献 $V_{13,2}(\mathbf i)c_2 w_7/w_{13}$。}
+
+\newpage
+\sect{6\quad Reaching the required exponential scale}{6\quad 获得所需的指数上界}
+\bi{The bound in Lemma 3 is useful because for every fixed $X>0$,}
+{引理 3 的关键在于，对任意固定 $X>0$，}
+\begin{equation}
+ \sum_{h,t\ge0}\frac{X^{1+h+t}(h+1)^t}{h!\,t!}
+ = X\e^X\exp(X\e^X)<\infty . \label{entire}
+\end{equation}
+\bi{Thus any fixed exponential or polynomial in $r$ can be absorbed in the summation. With \eqref{major}, the terms $\ell\ge L$ contribute $O(n^{-L})$ in the norm $\nr{v}=\sum_{b\ge1}\eta^b |v_b|$. For $r\le n/2$ use $M\ge n/2$, and for $r>n/2$ use $M\ge1$ and the exponential tail of \eqref{entire}.}
+{因而求和时可吸收关于 $r$ 的任意固定指数或多项式因子。结合式 \eqref{major}，在范数 $\nr{v}=\sum_{b\ge1}\eta^b |v_b|$ 下，$\ell\ge L$ 的总贡献为 $O(n^{-L})$。对 $r\le n/2$ 用 $M\ge n/2$，对 $r>n/2$ 用 $M\ge1$ 和式 \eqref{entire} 的指数尾界。}
+
+\key{Starting bound}{初始界}
+\bi{There is $H\ge1$ such that $c_n\le H^{n-1}n!$ for all $n\ge1$. To prove this by induction set $R=H$, $K=1$, $\beta=L=0$ in Lemma 3. The hypothesis for smaller indices is exactly the induction hypothesis. The constant $F$ can be chosen independently of $H$ since $H/R=1$. The sum of \eqref{major} is below $1/2$ when $H$ is large, by \eqref{entire}. In \eqref{renew} the earlier $u_m$ are at most $1/H$, and $w_n^{-1}\le1/(2H)$ for $n\ge2$. The base case is $c_1=1$.}
+{存在 $H\ge1$ 使一切 $n\ge1$ 都满足 $c_n\le H^{n-1}n!$。用归纳法，在引理 3 中取 $R=H$，$K=1$，$\beta=L=0$。对较小下标的条件正好是归纳假设。由于 $H/R=1$，常数 $F$ 可与 $H$ 无关。由式 \eqref{entire}，充分大的 $H$ 使式 \eqref{major} 的总和小于 $1/2$。在式 \eqref{renew} 中，先前各 $u_m$ 至多为 $1/H$，而 $n\ge2$ 时 $w_n^{-1}\le1/(2H)$。初始情形为 $c_1=1$。}
+
+\key{Leading weights}{首项权重}
+\bi{Under a global bound as in Lemma 3, all $\ell\ge1$ terms have norm $O(1/n)$. At fixed $h,t$ and $\ell=0$, there are eventually $t+1$ placements of a unique maximum. By \eqref{W} and \eqref{V}, the coefficient of $n^r$ in $(t+1)V$ is}
+{若引理 3 中的界对所有下标成立，则全部 $\ell\ge1$ 项的范数为 $O(1/n)$。固定 $h,t$ 并令 $\ell=0$，当 $n$ 充分大时，唯一的最大部分有 $t+1$ 种位置。由式 \eqref{W} 和 \eqref{V}，$(t+1)V$ 中 $n^r$ 的系数为}
+\[
+ \lambda_{h,t}=\frac{h^t}{h!\,t!}\quad (0^0=1),\qquad
+ \sum_{h,t\ge0}\lambda_{h,t}z^{1+h+t}=z\exp(z\e^z)=\ph(z).
+\]
+\bi{The subtracted terms have degree at most $r-1$. As $w_{n-r}/w_n\sim R^{-r}n^{-r}$, summable domination gives}
+{被减项次数至多为 $r-1$。由 $w_{n-r}/w_n\sim R^{-r}n^{-r}$ 及上述可求和控制可知}
+\[
+ \lim_{n\to\infty}\sum_b p_{n,b}=\ph(1/R).
+\]
+
+\key{Improving the bound}{改进上界}
+\bi{Take $\beta=0$. For $R>d$ and $H/R<4$, this limit is less than one. Then \eqref{renew} implies bounded $u_n$ by induction, using an eventual row sum $\le q_0<1$ and a bound for $w_n^{-1}/(1-q_0)$ and the finitely many initial $u_n$. Hence $c_n\le K'R^{n-1}n!$. Starting from the initial $H$, halve it whenever $H>2d$, stopping at $H\le2d$. We can therefore apply Lemma 3 at $R=d$ for any fixed $\beta$.}
+{取 $\beta=0$。若 $R>d$ 且 $H/R<4$，该极限小于一。于是由式 \eqref{renew} 归纳可得 $u_n$ 有界。具体地，取最终的行和上界 $q_0<1$，再取 $w_n^{-1}/(1-q_0)$ 及有限个初值的共同上界即可。因此 $c_n\le K'R^{n-1}n!$。从初始 $H$ 出发，只要 $H>2d$ 就将其减半，直至 $H\le2d$。这就允许我们对 $R=d$ 和任意固定的 $\beta$ 使用引理 3。}
+
+\newpage
+\sect{7\quad Uniform expansion of the weights}{7\quad 权重的一致渐近展开}
+\bi{From now on take $R=d$ and keep $\beta$ fixed. Write $p_n=(p_{n,b})_{b\ge1}$.}
+{以下固定 $R=d$，并暂时保持 $\beta$ 为任意常数。记 $p_n=(p_{n,b})_{b\ge1}$。}
+
+\key{Lemma 4}{引理 4}
+\bi{For each fixed integer $L\ge1$ there are sequences $p^{[a]}$ of finite $\eta$-norm such that}
+{对每个固定整数 $L\ge1$，存在 $\eta$ 范数有限的序列 $p^{[a]}$，使得}
+\begin{equation}
+ \nr{p_n-\sum_{a=0}^{L-1} n^{-a}p^{[a]}}=O(n^{-L}),\qquad
+ \sum_{b\ge1}p^{[0]}_b z^b=\ph(\rho z).
+ \label{expansion}
+\end{equation}
+
+\key{Proof}{证明}
+\bi{Section 6 disposes of $\ell\ge L$. For $\ell<L$ it suffices to take $b=r+\ell\le n/4$. Larger $b$ have an exponentially small total by \eqref{major} and \eqref{entire}. Now $m=n-b$ is the unique maximum for large $n$. Its $j=t+1$ possible positions give the exact contribution at lag $b$}
+{第 6 节已处理 $\ell\ge L$。当 $\ell<L$ 时，只需考虑 $b=r+\ell\le n/4$，其余项由式 \eqref{major} 与 \eqref{entire} 得到指数小的总界。对充分大的 $n$，$m=n-b$ 是唯一最大部分。它有 $j=t+1$ 种位置，给滞后量 $b$ 的精确贡献为}
+\begin{equation}
+ \rho^b z^\ell \left(\prod_i c_{1+e_i}\right)
+ \frac{(1-bz)^\beta}{\prod_{a=0}^{b-1}(1-az)}
+ \,\mathcal V(z),\qquad z=1/n ,\label{analytic}
+\end{equation}
+\bi{where $\mathcal V(z)=z^r j V_{1/z,k}(1/z-b,1+e_1,\ldots,1+e_t)$. For fixed $k,j$, formula \eqref{W} is a polynomial in its first argument, so this substitution is algebraic. In detail, before multiplying by $z^r$, the last weight is}
+{其中 $\mathcal V(z)=z^r j V_{1/z,k}(1/z-b,1+e_1,\ldots,1+e_t)$。固定 $k,j$ 后，式 \eqref{W} 关于第一个下标为多项式，故可作这样的代数代换。具体说，乘以 $z^r$ 之前的权重为}
+\[
+ \begin{cases}
+ \W{n}{k}{1}-1,&t=0,\\
+ (t+1)\W{n}{k}{t+1}-\W{b}{k}{t}
+       -\sum_{i=1}^t\W{n-1-e_i}{k}{t},&t\ge1 .
+ \end{cases}
+\]
+\bi{These are polynomials in $n$ of degree at most $r$. On $|z|\le1/(2b)$, $\mathcal V$ is bounded in absolute value by $F_1^r(h+1)^t/(h!t!)$. To see this, distribute a factor $z$ to each linear factor of \eqref{W}. The $h$ falling factors of the binomial and the first factor are then bounded by a constant depending on $s$. Each rising factor is bounded by a constant times $h+1$. This works also for the fixed argument $b$ because $|bz|\le1/2$. Extra factors of $t+1$ are absorbed in $F_1^r$.}
+{这些是关于 $n$ 的次数不超过 $r$ 的多项式。在 $|z|\le1/(2b)$ 上，$\mathcal V$ 的绝对值至多为 $F_1^r(h+1)^t/(h!t!)$。事实上，给式 \eqref{W} 的每个一次因子配一个 $z$，则二项式的 $h$ 个下降因子及首因子都受只依赖 $s$ 的常数控制。每个上升因子至多为常数乘 $h+1$。因 $|bz|\le1/2$，同一估计也适用于固定下标 $b$。额外的 $t+1$ 型因子可吸收到 $F_1^r$ 中。}
+
+\bi{On that disk the fraction in \eqref{analytic} is analytic at zero and bounded by $2^b$ times a constant. Use the branch equal to one at zero. For $\ell<L$, at most $L-1$ of the $e_i$ are positive, so the product of small coefficients is bounded and there are $O_L((1+t)^L)$ tuples. By Cauchy's estimate, truncating after degree $L-1$ at $z=1/n$ costs at most twice the disk bound times $(2b/n)^L$. All bounds remain summable with $\eta^b$ by \eqref{entire}. This also permits restoring the omitted Taylor coefficients for $b>n/4$ with exponentially small error. The constant term gives the leading weight from Section 6. Each fixed lag receives only finitely many contributions, so its Taylor coefficients are unambiguous.}
+{在该圆盘上，式 \eqref{analytic} 中的分式取零点值为一的解析分支，绝对值至多为常数乘 $2^b$。当 $\ell<L$ 时，至多 $L-1$ 个 $e_i$ 为正，因此小下标系数的乘积有界，元组数为 $O_L((1+t)^L)$。由柯西估计，在 $z=1/n$ 处截取到 $L-1$ 次的误差至多为圆盘上界乘 $2(2b/n)^L$。由式 \eqref{entire}，乘以 $\eta^b$ 后上述界仍可求和。补入 $b>n/4$ 时省略的泰勒系数也只引入指数小的误差。常数项正是第 6 节的首项权重。每个固定的滞后量只对应有限个求和项，故其泰勒系数定义明确。}\finish
+
+\newpage
+\sect{8\quad Computing the power of \texorpdfstring{$n$}{n}}{8\quad 确定幂指数}
+\bi{The zeroth-order weights $p_b=p_b^{[0]}$ have sum one. We choose $\beta$ so that the first-order weights sum to zero. Only $\ell=0$ and $\ell=1$ need to be retained.}
+{零阶权重 $p_b=p_b^{[0]}$ 之和为一。我们要选择 $\beta$，使一阶权重之和为零。计算时只需保留 $\ell=0$ 和 $\ell=1$。}
+
+\bi{For $\ell=0$, write $jV=\lambda_{h,t}n^r+\gamma_{h,t}n^{r-1}+\cdots$. The degree $r-1$ coefficient is}
+{当 $\ell=0$ 时，写 $jV=\lambda_{h,t}n^r+\gamma_{h,t}n^{r-1}+\cdots$。其中 $r-1$ 次项的系数为}
+\begin{equation}
+ \begin{aligned}
+ \gamma_{h,t}={}&\left(s-\binom h2\right)\lambda_{h,t}-\one_{\{r=1\}}\\
+ &+\frac{\bigl(t(h+1)(s+1)+t(t-1)/2\bigr)h^{t-1}}{h!\,t!}.
+ \end{aligned}\label{gamma}
+\end{equation}
+\bi{The last term is omitted if $t=0$. To verify this, expand}
+{当 $t=0$ 时省略最后一项。为核查此式，先展开}
+\[
+ j\W{n}{k}{j}=
+ \frac{(n+s)\dn{n}{h}}{h!\,t!}
+ \prod_{i=1}^t\bigl(hn+(h+1)(s+1)+i\bigr).
+\]
+\bi{For $t\ge1$, the rising product contributes $[t(h+1)(s+1)+t(t+1)/2]h^{t-1}$ at the next order. Then subtracting $t\W{n-1}{k}{t}$ replaces $t(t+1)/2$ by $t(t-1)/2$. The fixed weight $\W{r}{k}{t}$ cannot contribute since $r\ge2$. For $t=0$ the deduction is $1$, affecting this coefficient only for $r=1$.}
+{上升乘积对次高项的贡献因子为 $\bigl(t(h+1)(s+1)+t(t+1)/2\bigr)h^{t-1}$。若 $t\ge1$，减去 $t\W{n-1}{k}{t}$ 会把 $t(t+1)/2$ 变成 $t(t-1)/2$，而此时 $r\ge2$，常数权重 $\W{r}{k}{t}$ 不影响该项。若 $t=0$，扣除量为 $1$，仅当 $r=1$ 时影响次高项。}
+
+\bi{Expanding the fraction in \eqref{analytic} adds $(\binom r2-\beta r)\lambda_{h,t}$ for $\ell=0$. For $\ell=1$ one of the $t$ small parts is $2$, giving $t c_2\lambda_{h,t}$ with an extra factor $\rho$ since the lag is $r+1$. Hence}
+{当 $\ell=0$ 时，式 \eqref{analytic} 中分式的展开另贡献 $(\binom r2-\beta r)\lambda_{h,t}$。若 $\ell=1$，则 $t$ 个小部分中恰有一个为 $2$，给出 $t c_2\lambda_{h,t}$，此时滞后量是 $r+1$，故还要多乘一个 $\rho$。因此}
+\[
+ \sum_b p_b^{[1]}=
+ \sum_{h,t\ge0}\rho^r\left[
+ \gamma_{h,t}+\left(\binom r2-\beta r+\rho t(s+2)\right)\lambda_{h,t}\right].
+\]
+\bi{Summing first over $t$, then $h$, gives $G(z)=\sum_{h,t}\gamma_{h,t}z^r$ and}
+{先对 $t$ 再对 $h$ 求和，记 $G(z)=\sum_{h,t}\gamma_{h,t}z^r$，则}
+\begin{align*}
+ G(z)&=\ph(z)\bigl[s-T(z)^2/2+(s+1)z(1+T(z))+z^2T(z)/2\bigr]-z,\\
+ \sum_{h,t\ge0} t\lambda_{h,t}z^r &=zT(z)\ph(z).
+\end{align*}
+\bi{Using $\rho^2\ph''(\rho)=\mu^2-1+\rho T(2+\rho)$ now yields}
+{利用 $\rho^2\ph''(\rho)=\mu^2-1+\rho T(2+\rho)$ 化简得到}
+\begin{equation}
+ \sum_b p_b^{[1]}
+ =G(\rho)+\tfrac12\rho^2\ph''(\rho)-\beta\mu+(s+2)\rho^2 T
+ =\mu(\alpha_s-\beta).
+ \label{cancel}
+\end{equation}
+\bi{From here on take $\beta=\alpha_s$. In particular $\sum_b p_{n,b}=1+O(n^{-2})$.}
+{此后取 $\beta=\alpha_s$，于是 $\sum_b p_{n,b}=1+O(n^{-2})$。}
+
+\newpage
+\sect{9\quad A strictly positive limit}{9\quad 严格为正的极限}
+\bi{The cancellation \eqref{cancel} and nonnegativity together give}
+{结合消去关系 \eqref{cancel} 与非负性可得}
+\begin{equation}
+ 0<\inf_{n\ge1}u_n\le\sup_{n\ge1}u_n<\infty .
+ \label{bounded}
+\end{equation}
+\bi{Indeed, for large $n$ the running minimum is multiplied by at least $1-F/n^2$ at each step of \eqref{renew}, and the running maximum is multiplied by at most $1+F/n^2$ with an additive $w_n^{-1}$. Start after $F/n^2<1/2$. Both products converge to finite positive numbers, the additive terms are summable, and every initial $u_i$ is positive by Lemma 1.}
+{事实上，当 $n$ 足够大时，式 \eqref{renew} 保证前 $n$ 项最小值至少是原最小值的 $1-F/n^2$ 倍，最大值至多是原最大值的 $1+F/n^2$ 倍再加 $w_n^{-1}$。从 $F/n^2<1/2$ 时开始，两种乘积都收敛到有限正数，加项可求和，且由引理 1 可知各初值 $u_i$ 都是正数。}
+
+\key{A difference estimate}{差分估计}
+\bi{All sequences below vanish at nonpositive indices unless specified. Write $(p*v)_n=\sum_{b\ge1}p_bv_{n-b}$ and $\Delta v_n=v_n-v_{n-1}$. If $v-p*v=O(n^{-a})$ for some $a>0$, then}
+{以下序列除特别说明外，在非正下标处补零。记 $(p*v)_n=\sum_{b\ge1}p_bv_{n-b}$，$\Delta v_n=v_n-v_{n-1}$。若对某个 $a>0$ 有 $v-p*v=O(n^{-a})$，则}
+\begin{equation}
+ \Delta v_n=O(n^{-a}).\label{diff}
+\end{equation}
+\bi{To see this, let $P(z)=\ph(\rho z)$ and $Q(z)=(1-P(z))/(1-z)$, with $Q(1)=\mu>0$. The series $P$ has nonnegative coefficients summing to one, with $p_1,p_2>0$. Thus $P(z)\ne1$ for $|z|<1$, and equality on the unit circle requires $z=1$. The entire function $Q$ is nonvanishing on a disk $|z|\le1+\delta$ for some $\delta>0$ by compactness. The Taylor coefficients of $1/Q$ decay exponentially. Multiplying the generating series of $v-p*v$ by $1/Q$ gives that of $\Delta v$. Splitting the convolution at $n/2$ proves \eqref{diff}.}
+{令 $P(z)=\ph(\rho z)$，$Q(z)=(1-P(z))/(1-z)$，其中 $Q(1)=\mu>0$。$P$ 的系数非负，和为一，且 $p_1,p_2>0$。于是 $|z|<1$ 时 $P(z)\ne1$，在单位圆上唯有 $z=1$ 时可能取等号。由紧性，存在 $\delta>0$ 使整函数 $Q$ 在 $|z|\le1+\delta$ 内无零点。故 $1/Q$ 的泰勒系数指数衰减。把 $v-p*v$ 的生成函数乘以 $1/Q$ 就得到 $\Delta v$ 的生成函数。将卷积在 $n/2$ 处分开即证式 \eqref{diff}。}
+
+\bi{By \eqref{renew}, \eqref{expansion} and \eqref{bounded}, $u-p*u=O(n^{-1})$. Hence $\Delta u_n=O(n^{-1})$. Now write}
+{由式 \eqref{renew}、\eqref{expansion} 和 \eqref{bounded} 得 $u-p*u=O(n^{-1})$，从而 $\Delta u_n=O(n^{-1})$。进一步写成}
+\[
+ u_n-(p*u)_n=w_n^{-1}
+ +u_n\sum_{b\ge1}(p_{n,b}-p_b)
+ +\sum_{b\ge1}(p_{n,b}-p_b)(u_{n-b}-u_n).
+\]
+\bi{The middle term is $O(n^{-2})$. In the last sum, for $b\le n/2$ the final difference is $O(b/n)$, and $\sum b|p_{n,b}-p_b|=O(1/n)$ by Lemma 4. The remaining tail is exponentially small. A second application of \eqref{diff} gives $\Delta u_n=O(n^{-2})$, so for a constant $U_s>0$}
+{中间一项为 $O(n^{-2})$。在最后的和中，若 $b\le n/2$，则末因子为 $O(b/n)$。由引理 4 知 $\sum b|p_{n,b}-p_b|=O(1/n)$，其余尾项则指数小。再次使用式 \eqref{diff} 得 $\Delta u_n=O(n^{-2})$。于是存在常数 $U_s>0$，使得}
+\begin{equation}
+ u_n=U_s+O(n^{-1}).\label{ulead}
+\end{equation}
+
+\newpage
+\sect{10\quad Higher orders for the transformed coefficients}{10\quad 变换后系数的高阶展开}
+\bi{This section proves the full expansion for $c_n$. Only \eqref{ulead} is needed for the growth constant. Define the linear operator using the now fixed array from \eqref{renew},}
+{本节证明 $c_n$ 的任意阶渐近展开。若只需增长常数，则式 \eqref{ulead} 已经足够。利用式 \eqref{renew} 中已经确定的系数阵列，定义线性算子}
+\[
+ (\mathcal D v)_n=v_n-\sum_{b\ge1}p_{n,b}v_{n-b}.
+\]
+\bi{The array is held fixed when testing other sequences. For $j\ge0$ set $f_j(n)=n^{-j}$ at $n\ge1$ and zero otherwise. Then $\mathcal D f_j$ has an expansion to all orders. Indeed, for $b\le n/2$ Taylor-expand $(1-b/n)^{-j}$ at zero. After truncation at degree $a-1$, the remainder is $O_{a,j}((b/n)^a)$. Exponential moments in \eqref{expansion} bound all such errors and the tail $b>n/2$. Since $\sum_b b p_b=\mu$ and \eqref{cancel} holds,}
+{对其他序列使用该算子时保持阵列不变。对 $j\ge0$，令 $f_j(n)=n^{-j}$ 当 $n\ge1$，其余处取零。则 $\mathcal D f_j$ 具有任意阶展开。事实上，若 $b\le n/2$，则将 $(1-b/n)^{-j}$ 在零点展开至 $a-1$ 次，余项为 $O_{a,j}((b/n)^a)$。式 \eqref{expansion} 中的指数矩控制了全部误差和 $b>n/2$ 的尾部。利用 $\sum_b b p_b=\mu$ 及式 \eqref{cancel}，}
+\begin{equation}
+ \mathcal D f_0=O(n^{-2}),\qquad
+ (\mathcal D f_j)_n=-j\mu n^{-j-1}+O(n^{-j-2})\quad(j\ge1).
+ \label{dmonomial}
+\end{equation}
+\bi{Consequently there are unique numbers $v_j$ such that $V_J=U_s(f_0+\sum_{j=1}^J v_j f_j)$ satisfies $\mathcal D V_J=O(n^{-J-2})$. At step $j$, divide the coefficient of $n^{-j-1}$ in $\mathcal D V_{j-1}$ by $U_s j\mu$ to obtain $v_j$.}
+{因而存在唯一的一组数 $v_j$，使 $V_J=U_s(f_0+\sum_{j=1}^J v_j f_j)$ 满足 $\mathcal D V_J=O(n^{-J-2})$。第 $j$ 步只需将 $\mathcal D V_{j-1}$ 中 $n^{-j-1}$ 的系数除以 $U_s j\mu$ 即得 $v_j$。}
+
+\key{Error control}{余项控制}
+\bi{We claim $u_n-V_J(n)=O(n^{-J-1})$. The case $J=0$ is \eqref{ulead}. Assume the assertion at $J-1$, let $y=u-V_J$, and note that}
+{我们证明 $u_n-V_J(n)=O(n^{-J-1})$。当 $J=0$ 时即为式 \eqref{ulead}。假设 $J-1$ 的结论成立，置 $y=u-V_J$，则}
+\[
+ y_n=O(n^{-J}),\qquad (\mathcal D y)_n=O(n^{-J-2})
+\]
+\bi{because $\mathcal D u=w_n^{-1}$ is smaller than every fixed inverse power. Therefore}
+{这是因为 $\mathcal D u=w_n^{-1}$ 比任意固定逆幂衰减得更快。因此}
+\[
+ y_n-(p*y)_n=(\mathcal D y)_n+\sum_{b\ge1}(p_{n,b}-p_b)y_{n-b}
+ =O(n^{-J-1}).
+\]
+\bi{It follows that $\Delta y_n=O(n^{-J-1})$. Replace $y_{n-b}$ in the last sum by $y_n+(y_{n-b}-y_n)$. The row-sum correction is $O(n^{-J-2})$, and the difference term is also $O(n^{-J-2})$ by the same split at $n/2$ as in Section 9. Apply \eqref{diff} again and sum the differences from infinity, using $y_n\to0$ for $J\ge1$. This proves the claim.}
+{从而 $\Delta y_n=O(n^{-J-1})$。再将上式中的 $y_{n-b}$ 写为 $y_n+(y_{n-b}-y_n)$。行和修正项为 $O(n^{-J-2})$。照第 9 节在 $n/2$ 处分开，差分项也为 $O(n^{-J-2})$。再次使用式 \eqref{diff}，利用 $J\ge1$ 时 $y_n\to0$，从无穷远反向累加差分即证。}\finish
+
+\newpage
+\sect{11\quad Returning to the original sequence}{11\quad 回到原数列}
+\bi{Equation \eqref{back} has alternating signs. We show that its leading factor is $\exp(-\rho)$, so cancellation cannot destroy the leading term. Mark a largest part again, this time in a composition of $n$ into $t+1$ parts. Set $M=n-t$, $m=M-\ell$, $b=t+\ell$. Since the largest part is at least two for $0\le t\le n-2$, the leading placement count at $\ell=0$ is exactly $t+1$.}
+{式 \eqref{back} 正负交替。我们将证明其首项因子是 $\exp(-\rho)$，因此相消不会使主项消失。再次标记一个最大部分，这一次把 $n$ 分拆成 $t+1$ 个正整数。令 $M=n-t$，$m=M-\ell$，$b=t+\ell$。由于 $0\le t\le n-2$ 时最大部分至少为二，$\ell=0$ 时它恰有 $t+1$ 个位置。}
+
+\bi{Divide \eqref{back} by $w_n$. The $\ell=0$ terms then give}
+{将式 \eqref{back} 除以 $w_n$，其中 $\ell=0$ 的贡献为}
+\begin{equation}
+ \sum_{t=0}^{n-2}\frac{(-\rho)^t}{t!}
+ \frac{(n-t)(n-t-1)}{n(n-1)}
+ (1-t/n)^{\alpha_s} u_{n-t}.
+ \label{l0}
+\end{equation}
+\bi{Here we used $\binom{n-2}t (n-t)!/n!=(n-t)(n-t-1)/(n(n-1)t!)$. The sum is $U_s\e^{-\rho}+O(1/n)$ by \eqref{ulead}, using $t\le n/2$ for the expansion and the factorial denominator for the remaining tail.}
+{这里使用了 $\binom{n-2}t (n-t)!/n!=(n-t)(n-t-1)/(n(n-1)t!)$。由式 \eqref{ulead}，在 $t\le n/2$ 时展开，其余尾项用阶乘分母控制，所得结果为 $U_s\e^{-\rho}+O(1/n)$。}
+
+\bi{For rigor at all orders, the absolute contribution at fixed $t$ from $\ell\ge L$ is at most}
+{为控制任意阶余项，固定 $t$ 后，$\ell\ge L$ 的绝对贡献至多为}
+\[
+ \frac{F^{t+1}}{t!}(n-t)^{-L}.
+\]
+\bi{Indeed, there are at most $t+1$ positions. Apply the factorial identity above, boundedness of $u_m$, the small-part estimate from Section 5 with $R=d$, and Lemma 2. As before, $(1+b)^{|\alpha_s|}$ is absorbed by a small increase of $q$ and an exponential in $t$. Splitting at $t=n/2$ gives $O(n^{-L})$ after summing. This already proves \eqref{limit} with $K_s=U_s\e^{-\rho}>0$.}
+{事实上，位置数至多为 $t+1$。利用上述阶乘恒等式、$u_m$ 的有界性、第 5 节取 $R=d$ 时的小部分估计和引理 2 即得。和前面一样，略增 $q$ 并乘上关于 $t$ 的指数因子即可吸收 $(1+b)^{|\alpha_s|}$。在 $t=n/2$ 处分开求和后总界为 $O(n^{-L})$。这已经证明了式 \eqref{limit}，且 $K_s=U_s\e^{-\rho}>0$。}
+
+\bi{For $\ell<L$, $b\le n/4$ the maximum is unique. For each fixed ordered tuple $\mathbf e$ the exact contribution is, at $z=1/n$,}
+{当 $\ell<L$、$b\le n/4$ 时，最大部分唯一。令 $z=1/n$，每个有序元组 $\mathbf e$ 的精确贡献为}
+\[
+ \frac{(-1)^t\rho^b}{t!}\, z^\ell
+ \frac{\prod_{i=2}^{t+1}(1-iz)}{\prod_{i=0}^{b-1}(1-iz)}
+ (1-bz)^{\alpha_s} u_{n-b}\prod_i c_{1+e_i}.
+\]
+\bi{Insert Section 10's expansion of $u_{n-b}$ with its uniform $O(n^{-L})$ remainder for $b\le n/4$. Expand the resulting analytic factors on $|z|\le1/(2(b+1))$ as in Section 7. Their bounds grow at most exponentially in $b$, which is harmless against $t!$ for $\ell<L$. Terms with $b>n/4$ and $\ell<L$ have a factorially small tail. This proves \eqref{main} to every order.}
+{代入第 10 节的 $u_{n-b}$ 展开，$b\le n/4$ 时余项一致为 $O(n^{-L})$。仿照第 7 节，在 $|z|\le1/(2(b+1))$ 中展开各解析因子。其上界关于 $b$ 至多指数增长，因 $\ell<L$，这可由 $t!$ 控制。$b>n/4$ 且 $\ell<L$ 的尾项按阶乘速度衰减。故式 \eqref{main} 在任意阶均成立。}\finish
+
+\newpage
+\sect{12\quad Numerical checks and attribution}{12\quad 数值检验与来源}
+\bi{Kotesovec recorded numerical values of the exponential rate and powers, including an affine dependence of the exponent on the shift in \oeis{A360237} [1]. Equation \eqref{alpha} gives $\alpha_0=1.25633430971876586\ldots$ and slope $(1+\rho)(1+\rho T)/\mu=0.94499537543174739\ldots$. Phuc's equation for $d$ is stated in [2]. The argument here proves the limit interpretation and the asymptotic expansion. It gives no closed form for the individual $K_s$.}
+{Kotesovec 给出了指数增长率及幂指数的数值，并在 \oeis{A360237} [1] 中记录了幂指数与参数之间的仿射关系。由式 \eqref{alpha}，$\alpha_0=1.25633430971876586\ldots$，斜率为 $(1+\rho)(1+\rho T)/\mu=0.94499537543174739\ldots$。Phuc 关于 $d$ 的方程见 [2]。本文证明了极限公式和渐近展开，没有求出各 $K_s$ 的闭式。}
+
+\bi{To check the corrections without fitting amplitudes, put $F_J(n)=1+\sum_{j=1}^J b^*_{s,j}n^{-j}$ and measure}
+{为在不拟合首项常数的条件下检验修正项，令 $F_J(n)=1+\sum_{j=1}^J b^*_{s,j}n^{-j}$，计算}
+\[
+ E_J=\left|\frac{a_n}{n a_{n-1}}-
+ d\left(\frac n{n-1}\right)^{\alpha_s}\frac{F_J(n)}{F_J(n-1)}\right|,
+ \qquad n=300 .
+\]
+\begin{center}
+\begin{tabular}{@{}r l r r r r@{}}
+\toprule
+$s$ & OEIS & $\alpha_s$ & $b^*_{s,1}$ & $E_0$ & $E_3$\\
+\midrule
+$-1$ &\oeis{A360231} &0.3113389343 &$-3.869163$ &$9.30\cdot10^{-5}$ &$6.52\cdot10^{-10}$\\
+$0$ &\oeis{A302702} &1.2563343097 &$-3.054051$ &$7.40\cdot10^{-5}$ &$8.53\cdot10^{-10}$\\
+$1$ &\oeis{A302703} &2.2013296852 &$-1.529900$ &$3.81\cdot10^{-5}$ &$1.19\cdot10^{-9}$\\
+$2$ &\oeis{A360234} &3.1463250606 &$0.703289$  &$1.47\cdot10^{-5}$ &$1.76\cdot10^{-9}$\\
+$3$ &\oeis{A360235} &4.0913204360 &$3.645517$  &$8.45\cdot10^{-5}$ &$2.78\cdot10^{-9}$\\
+$4$ &\oeis{A360236} &5.0363158114 &$7.296783$  &$1.71\cdot10^{-4}$ &$4.67\cdot10^{-9}$\\
+$5$ &\oeis{A360237} &5.9813111869 &$11.657088$ &$2.75\cdot10^{-4}$ &$7.91\cdot10^{-9}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\bi{The rounded values use 50-digit arithmetic and lags through 60 in Sections 7, 10 and 11. Lowering the cutoff to 48 changes the first three corrections by less than $2\cdot10^{-15}$ in these tests. These are numerical diagnostics. Separately, exact computation using \eqref{brecur} and \eqref{back} reproduces all 2,207 terms of the seven tables in [1], through $400$ at $s=-1$ and $300$ otherwise, starting at zero.}
+{表中近似值使用 50 位精度，在第 7、10、11 节的计算中取滞后量至 60。把上限降至 48 时，七组前三个修正项的变化均小于 $2\cdot10^{-15}$。这些数据仅供数值核对。另用式 \eqref{brecur} 和 \eqref{back} 作精确计算，重现了 [1] 中七张数据表的全部 2,207 项。下标均从零起，$s=-1$ 时至 $400$，其余至 $300$。}
+
+\bi{For $d$, \code{certify.py} verifies opposite signs of $x\log x-\e^{1/x}$ at rational endpoints $10^{-75}$ apart. It bounds the tails of $\log x=2\sum_{j\ge0}v^{2j+1}/(2j+1)$, $v=(x-1)/(x+1)$, and of the exponential by geometric series from the first omitted terms. The signs use only exact rational operations.}
+{对 $d$，程序 \code{certify.py} 验证了 $x\log x-\e^{1/x}$ 在相距 $10^{-75}$ 的两个有理端点异号。令 $v=(x-1)/(x+1)$，分别用从首个省略项开始的几何级数控制 $\log x=2\sum_{j\ge0}v^{2j+1}/(2j+1)$ 与指数级数的尾部。判定符号只用有理数运算。}
+
+\sect{References}{参考资料}
+{\small
+[1] P. D. Hanna, \snap{A360}{A360231}, \snap{A302}{A302702}, \snap{A302}{A302703}, \snap{A360}{A360234}, \snap{A360}{A360235}, \snap{A360}{A360236}, \snap{A360}{A360237}. \emph{The On-Line Encyclopedia of Integer Sequences}. \bi{Asymptotic predictions by V. Kotesovec.}{渐近数值预测由 V. Kotesovec 提出。}
+
+[2] V. Kotesovec, \snap{A360}{A360279}, \emph{ibid.} \bi{Conjecture by Le Duy Phuc, 29 November 2026. Entries [1--2] are linked to the 14 December 2026 snapshot.}{猜想由 Le Duy Phuc 于 2026 年 11 月 29 日提出。[1--2] 链接指向 2026 年 12 月 14 日的快照。}
+
+[3] I. M. Gessel, \emph{Lagrange Inversion}, \href{https://arxiv.org/abs/1609.05988}{arXiv:1609.05988}, 2016.
+}
+\end{document}

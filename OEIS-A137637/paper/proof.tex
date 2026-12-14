@@ -1,0 +1,217 @@
+\def\Problem{A137637}
+\input{layout.tex}
+\newcommand{\fall}[2]{(#1)_{\underline{#2}}}
+\newcommand{\op}{\mathcal L}
+\begin{document}
+\heading
+\key{Abstract}{摘要}
+\bi{We prove R. J. Mathar's conjectured recurrence for row $2$ of Hanna's array by an explicit telescoping identity. We then determine the dimension of the space of all eventual linear recurrences with bounded order and polynomial degree. The three minimal pairs are $(4,4),(5,2),(7,1)$. The conjectured recurrence is unique up to scale at $(5,2)$. Lean verifies the telescoping proof from the binomial sum.}
+{本文用逐项相消恒等式证明 R. J. Mathar 对 Hanna 数表中行标为 $2$ 的数列所提的递推猜想，并求出给定阶数与次数上限时所有最终成立的线性递推式构成的向量空间的维数。最优的阶数与次数搭配有 $(4,4),(5,2),(7,1)$ 三种。第二种搭配下，除去整体常数倍，猜想中的递推式是唯一的。Lean 已从二项式和的定义验证相消证明。}
+
+\sect{1\quad The question and the two results}{1\quad 问题与两项结论}
+\bi{Paul D. Hanna's sequence \oeis{A137637} is row $2$ of \oeis{A137634}, numbered from zero [1]. Write}
+{Paul D. Hanna 的数列 \oeis{A137637} 是从零开始编号的数表 \oeis{A137634} 中的第 $2$ 行 [1]。记}
+\begin{equation}
+ a_n=\sum_{k=0}^n\binom{2k+2}{k}\binom{2k+2}{n-k}
+ \quad(n\ge0),\qquad a_n=0\quad(n<0).
+ \label{sum}
+\end{equation}
+\bi{On 11 December 2026, Mathar proposed the following six multipliers in [1].}
+{2026 年 12 月 11 日，Mathar 在 [1] 中提出了以下六个系数多项式。}
+\begin{equation}
+\begin{aligned}
+ p_0&=-(n+2)(73n-24),           &p_1&=2(70n^2+184n+211),\\
+ p_2&=1113n^2+126n+604,          &p_3&=4(456n^2-525n+122),\\
+ p_4&=4(310n^2-696n+291),       &p_5&=2(79n-63)(2n-5).
+\end{aligned}\label{coeffs}
+\end{equation}
+\key{Theorem 1}{定理 1}
+\bi{For every integer $n\ge0$, the exact residual is}
+{对于每个整数 $n\ge0$，递推式的余项恰为}
+\begin{equation}
+ \sum_{i=0}^{5}p_i(n)a_{n-i}=
+ \begin{cases}48&n=0,1,\\0&n\ge2.\end{cases}\label{residual}
+\end{equation}
+\bi{Thus $a_0=1$, $a_1=6$ suffice. At $n=2$ the equation reads $-488a_2+1718\cdot6+5308=0$, giving $a_2=32$. The leading multiplier is nonzero for every integer $n\ge2$.}
+{因此只需初值 $a_0=1$ 和 $a_1=6$。在 $n=2$ 时方程化为 $-488a_2+1718\cdot6+5308=0$，解得 $a_2=32$。对每个整数 $n\ge2$，首项系数均非零。}
+
+\bi{For nonnegative integers $r,d$, let $\mathcal R_{r,d}$ consist of tuples $(q_0,\ldots,q_r)$ of complex polynomials of degree at most $d$ with $\sum_i q_i(n)a_{n-i}=0$ for all sufficiently large $n$. Zero polynomials at either end are allowed.}
+{对非负整数 $r,d$，设 $\mathcal R_{r,d}$ 是由多项式组 $(q_0,\ldots,q_r)$ 构成的空间，其中各 $q_i$ 为次数至多为 $d$ 的复系数多项式，且对所有充分大的 $n$ 都有 $\sum_i q_i(n)a_{n-i}=0$。允许首尾多项式为零。}
+
+\key{Theorem 2}{定理 2}
+\bi{For every such pair,}{对所有这样的参数，}
+\begin{equation}
+ \dim_{\CC}\mathcal R_{r,d}=\max\{0,(r-3)d-3\}.\label{dim}
+\end{equation}
+\bi{Moreover, every relation in this space holds already for $n\ge\max(0,r-3)$.}
+{此外，该空间中的每个递推式都从 $n\ge\max(0,r-3)$ 起成立。}
+
+\newpage
+\sect{2\quad A certificate that includes the endpoints}{2\quad 覆盖求和端点的相消恒等式}
+\bi{We give a direct proof of Theorem 1 by creative telescoping [2]. For $t\in\Z$ put $h(t)=1/t!$ if $t\ge0$ and $h(t)=0$ otherwise. For $j\ge0$ put $\fall{t}{j}=\prod_{\ell=0}^{j-1}(t-\ell)$. The identity $h(t-1)=t h(t)$ holds even at $t=0$, so}
+{采用创造性望远镜求和法 [2] 直接证明定理 1。对 $t\in\Z$，在 $t\ge0$ 时令 $h(t)=1/t!$，在 $t<0$ 时令 $h(t)=0$。对 $j\ge0$ 记 $\fall{t}{j}=\prod_{\ell=0}^{j-1}(t-\ell)$。由于 $h(t-1)=t h(t)$ 在 $t=0$ 时也成立，故有}
+\[
+ h(t-j)=\fall{t}{j}h(t).
+\]
+\bi{For $k\ge0$ define $Z_k=((2k+2)!/(k+1)!)^2$, $u=n-k$, $v=3k+7-n$ and}
+{对 $k\ge0$ 令 $Z_k=((2k+2)!/(k+1)!)^2$，$u=n-k$，$v=3k+7-n$，并设}
+\[
+\begin{aligned}
+ F(n,k)&=Z_k\frac{k+1}{k+2}h(u)h(v-5),&
+ W(n,k)&=Z_k h(u)h(v),\\
+ C(n,k)&=(280n^2+1034n+180)k^2\\
+ &\quad +(12n^3+172n^2+1394n-60)k\\
+ &\quad +12(n-2)(n-3)(n-4),\\
+ G(n,k)&=Z_k C(n,k)h(u)h(v-3).
+\end{aligned}
+\]
+\bi{Here $F$ is the summand of \eqref{sum}, extended by zero. Put $B_i=\fall{u}{i}\fall{v}{5-i}$ for $0\le i\le5$. The shift identity and $Z_{k+1}=4(2k+3)^2Z_k$ give}
+{其中 $F$ 是式 \eqref{sum} 的求和项，超出范围时取零。令 $B_i=\fall{u}{i}\fall{v}{5-i}$，$0\le i\le5$。由移位恒等式及 $Z_{k+1}=4(2k+3)^2Z_k$ 得}
+\[
+\begin{aligned}
+ F(n-i,k)&=W(n,k)(k+1)B_i/(k+2),\\
+ G(n,k+1)&=W(n,k)\,4(2k+3)^2u\,C(n,k+1),\\
+ G(n,k)&=W(n,k)\fall{v}{3}C(n,k).
+\end{aligned}
+\]
+\bi{Expanding the polynomials in $n,k$ gives the certificate}
+{展开关于 $n,k$ 的多项式可得恒等式}
+\begin{equation}
+ (k+1)\sum_{i=0}^5p_i(n) B_i
+ =(k+2)\left(4(2k+3)^2 u\, C(n,k+1)-\fall{v}{3}C(n,k)\right).
+ \label{cert}
+\end{equation}
+\bi{One can recover $C$ by substituting twelve unknown coefficients of bidegree at most $(3,2)$. Both sides of \eqref{cert} have bidegree at most $(7,6)$, so exact comparison on $\{0,\ldots,7\}\times\{0,\ldots,6\}$ suffices by univariate interpolation twice. The script \code{discover.py} does this.}
+{也可以把 $C$ 写成双次数至多为 $(3,2)$ 的待定多项式，求解十二个系数。式 \eqref{cert} 两边的双次数至多为 $(7,6)$，故依次对两个变量作插值，只要精确比较格点 $\{0,\ldots,7\}\times\{0,\ldots,6\}$ 即可。脚本 \code{discover.py} 给出这一计算。}
+
+\bi{Multiplication by $W/(k+2)$, without dividing by $W$, now gives}
+{将两边乘以 $W/(k+2)$，全程无需除以可能为零的 $W$，即得}
+\[
+ \sum_{i=0}^5p_i(n)F(n-i,k)=G(n,k+1)-G(n,k).
+\]
+\bi{Sum from $k=0$ to $n$. The upper endpoint is zero by $h(-1)=0$. The other endpoint is $G(n,0)=48(n-2)(n-3)(n-4)h(n)h(4-n)$. It equals $-48$ for $n=0,1$ and zero thereafter. This proves \eqref{residual}.}
+{对 $k=0,\dots,n$ 求和。由 $h(-1)=0$ 知上端项为零，而下端项 $G(n,0)=48(n-2)(n-3)(n-4)h(n)h(4-n)$ 在 $n=0,1$ 时为 $-48$，其余非负下标处均为零。式 \eqref{residual} 得证。}\finish
+
+\newpage
+\sect{3\quad From eventual recurrences to a polynomial map}{3\quad 从最终成立的递推式到多项式映射}
+\bi{For the generating function $A(x)=\sum_{n\ge0}a_nx^n$, put}
+{设生成函数 $A(x)=\sum_{n\ge0}a_nx^n$，并记}
+\[
+ z=x(1+x)^2,\quad D=1-4z,\quad P=1-2z,\quad
+ V=\frac{1}{x^2(1+x)^2},\quad U=\frac{V}{\sqrt D},\quad Y=PU .
+\]
+\bi{The square root has constant term one. Summing \eqref{sum} first in $n$ gives}
+{平方根取常数项为 $1$ 的分支。先对式 \eqref{sum} 中的 $n$ 求和得到}
+\[
+ A(x)=(1+x)^2\sum_{k\ge0}\binom{2k+2}{k}z^k=\frac{Y-V}{2}.
+\]
+\bi{Indeed, $\binom{2k+2}{k}=\binom{2k+2}{k+1}-\frac{1}{k+2}\binom{2k+2}{k+1}$. The two series before shifting are $(1-4z)^{-1/2}$ and $(1-\sqrt{1-4z})/(2z)$, the latter obtained by termwise integration of the former followed by division by $z$.}
+{这是因为 $\binom{2k+2}{k}=\binom{2k+2}{k+1}-\frac{1}{k+2}\binom{2k+2}{k+1}$。移位前两个数列的生成函数分别为 $(1-4z)^{-1/2}$ 和 $(1-\sqrt{1-4z})/(2z)$，后者可由前者逐项积分再除以 $z$ 得到。}
+
+\bi{Write $\theta=x\,\dd/\dd x$ and form }
+{令 $\theta=x\,\dd/\dd x$，构造算子}
+\[
+ \op=\sum_{i=0}^r x^i q_i(\theta+i)=
+ \sum_{i=0}^r\sum_{j=0}^d b_{ij}x^i\theta^j.
+\]
+\bi{The change of coordinates is invertible since $q_i(n)=\sum_j b_{ij}(n-i)^j$. The $x^n$ coefficient of $\op A$ is $\sum_i q_i(n)a_{n-i}$. Thus an eventual recurrence is exactly an operator for which $\op A$ is a polynomial.}
+{由 $q_i(n)=\sum_j b_{ij}(n-i)^j$ 知坐标变换可逆。$\op A$ 中 $x^n$ 的系数为 $\sum_i q_i(n)a_{n-i}$，故递推式最终成立等价于 $\op A$ 为多项式。}
+
+\key{Lemma}{引理}
+\bi{This happens if and only if $\op Y=0$. In this case $\deg(\op A)\le r-4$, with negative degree interpreted as the zero polynomial.}
+{上述条件当且仅当 $\op Y=0$ 成立。此时 $\deg(\op A)\le r-4$，次数上界为负表示零多项式。}
+
+\bi{If $\op A$ is polynomial, $\op Y=2\op A+\op V$ is rational. But every derivative of $Y$ is a rational multiple of $1/\sqrt D$. Since the cubic $D$ cannot be a rational square, such a multiple can be rational only if it vanishes.}
+{若 $\op A$ 是多项式，则 $\op Y=2\op A+\op V$ 为有理函数。另一方面，$Y$ 的各阶导数都是 $1/\sqrt D$ 的有理函数倍。三次多项式 $D$ 不是有理函数的平方，因此该空间中的有理函数只有零。}
+
+\bi{Conversely, if $\op Y=0$, the rational function $-\op V/2$ can have finite poles only at $0,-1$. Near either point choose the local square root equal to $1$ there. Then $P/\sqrt D-1=O(z^2)$, so $(Y-V)/2$ is regular at both points. The identity $\op Y=0$ holds for either sign of the square root. Hence $-\op V/2$ is regular at both points and is a polynomial. At infinity, $\theta^j V=O(x^{-4})$, proving the degree bound.}
+{反之，若 $\op Y=0$，则有理函数 $-\op V/2$ 的有限极点只可能在 $0,-1$。在每个点附近取该点值为 $1$ 的局部平方根。由 $P/\sqrt D-1=O(z^2)$ 知 $(Y-V)/2$ 在两点都正则。等式 $\op Y=0$ 在平方根的两个分支上都成立，故 $-\op V/2$ 在两点均正则，从而为多项式。在无穷远处 $\theta^jV=O(x^{-4})$，即得次数上界。}\finish
+
+\bi{For clarity, the rational part never creates a delayed constraint. If $\op Y=0$, then}
+{特别地，有理部分不会再引入额外的尾部约束。当 $\op Y=0$ 时有}
+\[
+ \sum_{i=0}^r q_i(n)a_{n-i}=-\tfrac12 [x^n]\op V.
+\]
+\bi{For $r=5$ the right side can be nonzero only at $n=0,1$, which explains the starting index in Theorem 1 without using the telescoping identity.}
+{例如 $r=5$ 时右边只能在 $n=0,1$ 处非零。这就从另一角度解释了定理 1 中的起始下标。}
+
+\newpage
+\sect{4\quad Computing the dimension for all bounds}{4\quad 计算所有阶数与次数上限下的维数}
+\bi{Set $E=(1+x)D$, $H=E\theta U/U=-2E-2xD-(1+x)\theta D/2$, and define}
+{令 $E=(1+x)D$，$H=E\theta U/U=-2E-2xD-(1+x)\theta D/2$，并定义}
+\[
+ Q_0=P,\qquad Q_{j+1}=E\theta Q_j+(H-j\theta E)Q_j .
+\]
+\bi{By induction $\theta^j Y=UQ_j/E^j$ and $\deg Q_j\le3+4j$. The lemma identifies $\mathcal R_{r,d}$ with the kernel of the coefficient matrix $M_{r,d}$ whose columns are}
+{归纳得 $\theta^j Y=UQ_j/E^j$ 且 $\deg Q_j\le3+4j$。由引理，$\mathcal R_{r,d}$ 与系数矩阵 $M_{r,d}$ 的核同构。矩阵各列对应以下多项式}
+\begin{equation}
+ x^i E^{d-j}Q_j,\qquad 0\le i\le r,\quad 0\le j\le d .
+ \label{matrix}
+\end{equation}
+\bi{Use ascending powers of $x$ up to $r+4d+3$ as rows. Order columns by $i$ first, then $j$. The difference between column and row counts is $(r-3)d-3$.}
+{行按 $x$ 的升幂排列，最高至 $r+4d+3$ 次。列先按 $i$ 排序，再按 $j$ 排序。列数减行数为 $(r-3)d-3$。}
+
+\key{Coprimality}{互素性}
+\bi{Every $Q_j$ is coprime to $E$. The roots of $D$ are simple since $D'=-4(1+x)(1+3x)$ and $D(-1)D(-1/3)\ne0$. At such a root $Q_0=1/2$ and $H-j\theta E=-(j+1/2)(1+x)\theta D\ne0$. At $-1$ the corresponding values are $1$ and $2+j$. Apply the recursion modulo $E$.}
+{对每个 $j$ 都有 $\gcd(Q_j,E)=1$。由 $D'=-4(1+x)(1+3x)$ 及 $D(-1)D(-1/3)\ne0$ 知 $D$ 的根均为单根。在这些根处 $Q_0=1/2$ 且 $H-j\theta E=-(j+1/2)(1+x)\theta D\ne0$。在 $-1$ 处对应的值为 $1$ 和 $2+j$。对递推式模 $E$ 即得结论。}
+
+\bi{If $r<4$, any nonzero relation with highest derivative $j$ would imply $E\mid\sum_i b_{ij}x^i$ after canceling $E^{d-j}$ and reducing modulo $E$. This is impossible. For $d=0$, independence is immediate from $Q_0\ne0$.}
+{若 $r<4$，设非零关系中最高导数阶为 $j$。约去 $E^{d-j}$ 后模 $E$ 可得 $E\mid\sum_i b_{ij}x^i$，与次数矛盾。若 $d=0$，则由 $Q_0\ne0$ 立即得到线性无关性。}
+
+\key{Three finite checks}{三项有限核算}
+\bi{Here are full-row minors of \eqref{matrix} reduced modulo $101$. The last minor uses the first seventeen columns.}
+{下表给出式 \eqref{matrix} 中取全部行的子式模 $101$ 的值。最后一项取前十七列。}
+\[
+\begin{array}{c|ccc}
+ (r,d)&(4,3)&(6,1)&(5,2)\\ \hline
+ \bi{\text{matrix size}}{\text{矩阵规模}}&20\times20&14\times14&17\times18\\
+ \det\bmod101 &29&92&72
+\end{array}
+\]
+\bi{The calculation uses only the recurrence for $Q_j$, coefficient extraction and ordinary row elimination. The nonzero residues prove full row rank over $\CC$. The two square cases also give independence in each smaller rectangle of indices, since the original operators embed there.}
+{计算只需递推 $Q_j$、提取系数并作行消元。非零余数证明矩阵在 $\CC$ 上满行秩。两个方阵还证明各自覆盖的更小参数范围内列向量线性无关，因为原算子空间之间存在包含关系。}
+
+\bi{Full row rank propagates to $(r+1,d)$ because the new span contains the old one and $x$ times it. At $(r,d+1)$ it contains $E$ times the old span. For $r\ge4$, $x^iQ_{d+1}$ with $0\le i<4$ span all residues modulo $E$ by coprimality. Subtracting a representative and dividing by $E$ leaves precisely the old degree bound. For $d=1$ the transition is at $r=6$, for $d=2$ at $r=5$, and for $d\ge3$ it is at $r=4$. This covers all $r,d$ and proves \eqref{dim}.}
+{满行秩可传到 $(r+1,d)$，因为新空间既包含原空间，又包含它乘以 $x$ 所得的空间。在 $(r,d+1)$ 处，新空间包含原空间的 $E$ 倍。若 $r\ge4$，由互素性知 $x^iQ_{d+1}$ 在 $0\le i<4$ 时张成模 $E$ 的全部剩余类。减去合适的代表元并除以 $E$ 后，次数恰落回原有范围。当 $d=1,2$ 或 $d\ge3$ 时，满行秩分别从 $r=6,5,4$ 起成立。这些情形覆盖全部 $r,d$，从而证明式 \eqref{dim}。}\finish
+
+\newpage
+\sect{5\quad Three optimal choices}{5\quad 三种最优搭配}
+\bi{Theorem 2 gives the tradeoff for this sum. See [3] for a related analysis of A137644. With constant coefficients there is no relation. With linear coefficients the least order is seven. With quadratic or cubic coefficients it is five. From degree four on, the least order is four. These are bounds on linear recurrences, without any assertion about the memory requirements of other algorithms.}
+{定理 2 完全确定了阶数和次数的取舍。另一数列 A137644 的类似问题见 [3]。常数系数时没有递推式。一次系数的最低阶数为七。二次或三次系数的最低阶数为五。从四次起，最低阶数为四。这里的界适用于上述线性递推式，不涉及其他算法的内存用量。}
+
+\bi{For each minimal pair the dimension is one. Besides \eqref{coeffs}, explicit generators are given below, in order of increasing lag $i$. Exact elimination in \eqref{matrix} gives both lists. The order-four list already appears, up to sign and the order of storage, in Georg Fischer's 2023 jOEIS implementation [4].}
+{每个最优搭配对应的空间都是一维的。除式 \eqref{coeffs} 外，另外两组生成元如下，按滞后量 $i$ 递增排列。两组都可由式 \eqref{matrix} 精确消元得到。四阶递推式已见于 Georg Fischer 在 2023 年编写的 jOEIS 程序 [4]，仅整体符号及存储顺序不同。}
+
+\key{Order four, degree four}{四阶、四次}
+\[
+\begin{aligned}
+ q_0(n)&=-(n+2)(n^3-6n^2+15n-6),\\
+ q_1(n)&=3n^4-15n^3+29n^2+23n+32,\\
+ q_2(n)&=2(6n^4-27n^3+43n^2+46n+2),\\
+ q_3(n)&=2(6n^4-27n^3+51n^2+n-23),\\
+ q_4(n)&=2(2n-3)(n^3-3n^2+6n+4).
+\end{aligned}
+\]
+\key{Order seven, degree one}{七阶、一次}
+\[
+\begin{aligned}
+ (q_0,\ldots,q_7)={}&(n+2,-5n-3,-10n-16,22n-58,\\
+ &\hspace{8mm}74n-168,80n-232,40n-148,8n-36).
+\end{aligned}
+\]
+
+\sect{6\quad Scope of verification}{6\quad 验证范围}
+\bi{The Lean file \code{HannaRow.lean} proves Theorem 1, including both endpoint values, from the original sum. Theorem 2 is a mathematical proof with three finite determinant calculations. The Python checks compute these determinants in two ways, over the integers and modulo $101$. Separately, accumulation of the binomial columns and iteration of \eqref{residual} both reproduce all $1{,}001$ entries of Manyama's table [1].}
+{文件 \code{HannaRow.lean} 从原始和式出发证明了定理 1，包括两端的边界值。定理 2 为书面证明，其中三个有限行列式用 Python 分别在整数及模 $101$ 下复核。另外，按列累加二项式与迭代式 \eqref{residual} 两种算法都重现了 Manyama 数据表 [1] 的全部 $1{,}001$ 项。}
+
+\sect{References}{参考资料}
+{\small
+[1] P. D. Hanna, \snap{A137}{A137637} and \snap{A137}{A137634}, \emph{The On-Line Encyclopedia of Integer Sequences}. \bi{Snapshot of 14 December 2026, including R. J. Mathar's conjecture.}{2026 年 12 月 14 日的快照，含 R. J. Mathar 的猜想。} S. Manyama, \href{https://oeis.org/A137637/b137637.txt}{\bi{table for $0\le n\le1000$}{$0\le n\le1000$ 数据表}}.
+
+[2] M. Petkovšek, H. S. Wilf and D. Zeilberger, \href{https://old.maa.org/press/maa-reviews/a-b}{$A=B$}, A K Peters, 1996, ch.~6.
+
+[3] bilbillm, \href{https://github.com/bilbillm/math/tree/4dd1be1f38663644f090678056aeddefd059e8f5/002-A137644-optimal}{\bi{Order and degree bounds for A137644}{最少要记住几个数？}}, GitHub, 2026. \bi{A related question for a different sequence.}{讨论另一个数列的同类问题。}
+
+[4] G. Fischer, \href{https://github.com/archmageirvine/joeis/blob/dc04ec50c975f35c16f88ec7d2964bc069b326a0/src/irvine/oeis/a137/A137637.java}{\code{A137637.java}}, jOEIS, \bi{20 February 2023}{2023 年 2 月 20 日}.
+}
+\end{document}
