@@ -12,8 +12,8 @@
 \begin{document}
 \heading
 \key{Abstract}{摘要}
-\bi{Seven integer sequences defined by different coefficient equations appear to have the same exponential rate after division by $n!$. We prove that their common rate is the positive solution of $d\log d=\exp(1/d)$, as conjectured by Le Duy Phuc. The argument works for every fixed integer shift $s\ge-1$. It also gives a closed formula for the power of $n$ observed numerically by Vaclav Kotesovec, a positive leading amplitude, and an expansion to arbitrary algebraic order. The proof passes through a recurrence with nonnegative weights and a discrete renewal equation whose row sums differ from one by $O(n^{-2})$.}
-{七个由不同系数方程定义的整数数列，除以 $n!$ 后似乎具有相同的指数增长率。本文证明该增长率为 $d\log d=\exp(1/d)$ 的唯一正解，从而回答 Le Duy Phuc 提出的猜想。证明适用于任意固定整数 $s\ge-1$。我们还给出 Vaclav Kotesovec 通过数值计算观察到的幂指数的闭式，证明首项常数为正，并得到任意阶的逆幂渐近展开。证明的关键是构造具有非负权重的递推式，再控制离散更新方程中的误差。}
+\bi{Seven integer sequences defined by different coefficient equations appear to have the same exponential rate after division by $n!$. We prove that their common rate is the positive solution of $d\log d=\exp(1/d)$, as conjectured by Le Duy Phuc. The argument works for every fixed integer shift $s\ge-1$. It also gives a closed formula for the power of $n$ observed numerically by Vaclav Kotesovec, a positive leading amplitude, and an expansion to every order. The correction at order $j$ is a polynomial of degree $2j$ in $s$. The proof passes through a recurrence with nonnegative weights and a discrete renewal equation whose row sums differ from one by $O(n^{-2})$.}
+{七个由不同系数方程定义的整数数列，除以 $n!$ 后似乎具有相同的指数增长率。本文证明该增长率为 $d\log d=\exp(1/d)$ 的唯一正解，从而回答 Le Duy Phuc 提出的猜想。证明适用于任意固定整数 $s\ge-1$。我们还给出 Vaclav Kotesovec 通过数值计算观察到的幂指数的闭式，证明首项常数为正，并得到任意阶的逆幂渐近展开。第 $j$ 阶修正项是 $s$ 的 $2j$ 次多项式。证明的关键是构造具有非负权重的递推式，再控制离散更新方程中的误差。}
 
 \sect{1\quad The common constant}{1\quad 共同常数}
 \bi{Fix an integer $s\ge-1$. Let $A=A_s=\sum_{n\ge0}a_nx^n$ be determined by Paul D. Hanna's equations [1], with $a_0=1$ and}
@@ -441,8 +441,10 @@
 \bi{Insert Section 10's expansion of $u_{n-b}$ with its uniform $O(n^{-L})$ remainder for $b\le n/4$. Expand the resulting analytic factors on $|z|\le1/(2(b+1))$ as in Section 7. Their bounds grow at most exponentially in $b$, which is harmless against $t!$ for $\ell<L$. Terms with $b>n/4$ and $\ell<L$ have a factorially small tail. This proves \eqref{main} to every order.}
 {代入第 10 节的 $u_{n-b}$ 展开，$b\le n/4$ 时余项一致为 $O(n^{-L})$。仿照第 7 节，在 $|z|\le1/(2(b+1))$ 中展开各解析因子。其上界关于 $b$ 至多指数增长，因 $\ell<L$，这可由 $t!$ 控制。$b>n/4$ 且 $\ell<L$ 的尾项按阶乘速度衰减。故式 \eqref{main} 在任意阶均成立。}\finish
 
+\input{exact.tex}
+
 \newpage
-\sect{12\quad Numerical checks and attribution}{12\quad 数值检验与来源}
+\sect{16\quad Numerical checks and attribution}{16\quad 数值检验与来源}
 \bi{Kotesovec recorded numerical values of the exponential rate and powers, including an affine dependence of the exponent on the shift in \oeis{A360237} [1]. Equation \eqref{alpha} gives $\alpha_0=1.25633430971876586\ldots$ and slope $(1+\rho)(1+\rho T)/\mu=0.94499537543174739\ldots$. Phuc's equation for $d$ is stated in [2]. The argument here proves the limit interpretation and the asymptotic expansion. It gives no closed form for the individual $K_s$.}
 {Kotesovec 给出了指数增长率及幂指数的数值，并在 \oeis{A360237} [1] 中记录了幂指数与参数之间的仿射关系。由式 \eqref{alpha}，$\alpha_0=1.25633430971876586\ldots$，斜率为 $(1+\rho)(1+\rho T)/\mu=0.94499537543174739\ldots$。Phuc 关于 $d$ 的方程见 [2]。本文证明了极限公式和渐近展开，没有求出各 $K_s$ 的闭式。}
 
@@ -468,8 +470,11 @@ $5$ &\oeis{A360237} &5.9813111869 &$11.657088$ &$2.75\cdot10^{-4}$ &$7.91\cdot10
 \bottomrule
 \end{tabular}
 \end{center}
-\bi{The rounded values use 50-digit arithmetic and lags through 60 in Sections 7, 10 and 11. Lowering the cutoff to 48 changes the first three corrections by less than $2\cdot10^{-15}$ in these tests. These are numerical diagnostics. Separately, exact computation using \eqref{brecur} and \eqref{back} reproduces all 2,207 terms of the seven tables in [1], through $400$ at $s=-1$ and $300$ otherwise, starting at zero.}
-{表中近似值使用 50 位精度，在第 7、10、11 节的计算中取滞后量至 60。把上限降至 48 时，七组前三个修正项的变化均小于 $2\cdot10^{-15}$。这些数据仅供数值核对。另用式 \eqref{brecur} 和 \eqref{back} 作精确计算，重现了 [1] 中七张数据表的全部 2,207 项。下标均从零起，$s=-1$ 时至 $400$，其余至 $300$。}
+\bi{The table uses 50-digit arithmetic. An independent sum from Sections 7, 10 and 11 through lag 60 agrees with the first three corrections to within $10^{-21}$. Lowering the cutoff to 48 changes them by less than $2\cdot10^{-15}$. These are numerical checks. Separately, exact computation using \eqref{brecur} and \eqref{back} reproduces all 2,207 terms of the seven tables in [1], through $400$ at $s=-1$ and $300$ otherwise, starting at zero.}
+{表中近似值使用 50 位精度。按第 7、10、11 节独立求和至滞后量 60，前三个修正项与下述精确算法的结果相差不到 $10^{-21}$。把上限降至 48 时，三项的变化均小于 $2\cdot10^{-15}$。这些数据仅供数值核对。另用式 \eqref{brecur} 和 \eqref{back} 作精确计算，重现了 [1] 中七张数据表的全部 2,207 项。下标均从零起，$s=-1$ 时至 $400$，其余至 $300$。}
+
+\bi{The program \code{exact.py} implements \eqref{finite}. Rational interval evaluation certifies 50 places after the decimal point for $\alpha_s$ and the first five corrections in all seven cases, using $T=\log d$. At $n=300$ the largest observed $E_5$ is below $1.67\cdot10^{-11}$.}
+{此外，\code{exact.py} 独立实现式 \eqref{finite}。利用 $T=\log d$ 和有理区间运算，可确认七个例子中 $\alpha_s$ 及前五个修正项各自的小数点后 50 位。取 $n=300$ 时，观测到的最大 $E_5$ 小于 $1.67\cdot10^{-11}$。}
 
 \bi{For $d$, \code{certify.py} verifies opposite signs of $x\log x-\e^{1/x}$ at rational endpoints $10^{-75}$ apart. It bounds the tails of $\log x=2\sum_{j\ge0}v^{2j+1}/(2j+1)$, $v=(x-1)/(x+1)$, and of the exponential by geometric series from the first omitted terms. The signs use only exact rational operations.}
 {对 $d$，程序 \code{certify.py} 验证了 $x\log x-\e^{1/x}$ 在相距 $10^{-75}$ 的两个有理端点异号。令 $v=(x-1)/(x+1)$，分别用从首个省略项开始的几何级数控制 $\log x=2\sum_{j\ge0}v^{2j+1}/(2j+1)$ 与指数级数的尾部。判定符号只用有理数运算。}

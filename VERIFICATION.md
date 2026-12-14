@@ -18,10 +18,14 @@ The short check runs both unit test suites, rebuilds the order and degree result
 | [A137637 witnesses](OEIS-A137637/results/relations.txt) | Determinants modulo 101 give 29, 92 and 72. Exact Bareiss elimination independently checks the residues. The kernel and residual tests cover $0\le r\le8$, $0\le d\le5$. |
 | [A360279 tests](OEIS-A360279/tests/test_growth.py) | Literal power multiplication through 10, a second method through 48 at ten shifts, all ordered compositions through 11 at five shifts, and 196 interpolation checks of the leading two weight coefficients. |
 | [Rational bracket](OEIS-A360279/results/bracket.txt) | 110 terms in each of two series with geometric tail bounds. Strict signs at endpoints separated by $10^{-75}$ certify all 72 significant digits in the linked snapshot. |
+| [Polynomial checks](OEIS-A360279/tests/test_exact.py) | Fixed-lag derivatives checked against sums over every position of the marked part, through lag 8 at four shifts. Also checks polynomial interpolation, the Euler derivative and the leading coefficients. |
+| [Certified prefixes](OEIS-A360279/results/corrections.csv) | `python3 code/exact.py --order 5 --places 50` in `OEIS-A360279`. Interval arithmetic certifies 50 digits after the decimal point, truncated toward zero, for all seven exponents and 35 correction values. |
 | [Diagnostics](OEIS-A360279/results/diagnostics.csv) | Seven coefficient tables regenerated from the transformed series and checked against reference hashes. |
-| [Ratio errors](OEIS-A360279/results/ratios.csv) | Numerical predictions at $n=100,200,300$ from inverse powers up to order 3. Uses 50-digit arithmetic and lag cutoffs 48 and 60. No amplitudes are fitted. |
+| [Ratio errors](OEIS-A360279/results/ratios.csv) | Numerical predictions at $n=100,200,300$ from inverse powers up to order 5. The first three corrections are separately checked at lag cutoffs 48 and 60. No amplitudes are fitted. |
 
-The files for the ratio test report the absolute errors for zero, one, two and three correction terms. The cutoff comparison is a sensitivity check. It does not certify errors from discarded lags. The proof of the limit is in Sections 2–9 and 11 of the [growth paper](OEIS-A360279/output/pdf/growth.pdf). Section 10 supplies the higher orders.
+The files for the ratio test report the absolute errors for zero through five correction terms. The cutoff comparison is a sensitivity check. It does not certify errors from discarded lags. The proof of the limit is in Sections 2–9 and 11 of the [growth paper](OEIS-A360279/output/pdf/growth.pdf). Section 10 supplies the higher orders. Sections 12–15 derive the finite calculation and prove the polynomial degree without any lag cutoff.
+
+To print exact polynomials, run `python3 code/exact.py --order 3 --polynomials` inside `OEIS-A360279`. For each fixed `series` and `j`, sum the monomials with variables $x=\rho=1/d$, $T=\rho\exp(\rho)$ and $s$ and divide by $\mu^{3j}$. The labels `V` and `A` stand for $v_j$ and $b^*_{s,j}$ respectively. The two figures that enter this calculation are enclosed by [monotone functions of the certified root bracket](OEIS-A360279/code/exact.py).
 
 ## 2. 原始数据 · OEIS data
 

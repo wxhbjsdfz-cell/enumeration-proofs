@@ -39,8 +39,11 @@ def main() -> None:
     if data:
         run(ROW, "code/recurrence.py", "1000", expected=data / "b137637.txt")
     run(GROWTH, "tests/test_growth.py")
+    run(GROWTH, "tests/test_exact.py")
     run(GROWTH, "code/certify.py", expected=GROWTH / "results/bracket.txt")
     if opts.full or data:
+        run(GROWTH, "code/exact.py", "--order", "5", "--places", "50",
+            expected=GROWTH / "results/corrections.csv")
         run(GROWTH, "tests/tables.py", *extra, expected=GROWTH / "results/diagnostics.csv")
         run(GROWTH, "tests/ratios.py", *extra, expected=GROWTH / "results/ratios.csv")
     print("All requested Python checks passed.")

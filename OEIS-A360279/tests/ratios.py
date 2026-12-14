@@ -13,6 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "code"))
 from hanna import IDS, parameters, series  # noqa: E402
 from corrections import corrections  # noqa: E402
+from exact import enclosure, numerators, prefix  # noqa: E402
 
 
 def profile(v, n):
@@ -33,7 +34,9 @@ def main():
     args = parser.parse_args()
     refs = {f: h for h, f in (row.split() for row in
             (ROOT / "results" / "bfiles.sha256").read_text().splitlines())}
-    print("id,s,n,b1,b2,b3,error0,error1,error2,error3,cutoff_change")
+    polynomials = numerators(5)[1]
+    print("id,s,n,b1,b2,b3,b4,b5,error0,error1,error2,error3,error4,error5,"
+          "cutoff_change,cutoff60_vs_exact")
     with localcontext() as ctx:
         ctx.prec = 50
         for s, name in IDS.items():
@@ -50,12 +53,20 @@ def main():
             change = max(abs(x-y) for x, y in zip(v, w))
             if max(map(abs, err)) >= D("1e-24") or change >= D("2e-15"):
                 raise ArithmeticError("check lag truncation and precision")
+            # Section 14 accounts for all lags. Compare its first three
+            # corrections with the separate implementation at cutoff 60.
+            exact = [D(1)] + [D(prefix(enclosure(polynomials[j], s, 3*j), 50))
+                              for j in range(1, 6)]
+            discrepancy = max(abs(x-y) for x, y in zip(exact, w))
+            if discrepancy >= D("1e-18"):
+                raise ArithmeticError("the two correction algorithms disagree")
             for n in (100, 200, 300):
-                errors = ratio_errors(s, a, w, n)
-                if n == 300 and errors[-1] >= errors[0]/1000:
+                errors = ratio_errors(s, a, exact, n)
+                if n == 300 and (errors[3] >= errors[0]/1000 or errors[5] >= D("1.67e-11")):
                     raise ArithmeticError("unexpected relative accuracy")
-                print(name, s, n, *(f"{x:.12f}" for x in w[1:]),
-                      *(f"{e:.6e}" for e in errors), f"{change:.3e}", sep=",", flush=True)
+                print(name, s, n, *(f"{x:.12f}" for x in exact[1:]),
+                      *(f"{e:.6e}" for e in errors), f"{change:.3e}",
+                      f"{discrepancy:.3e}", sep=",", flush=True)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,153 @@
+\newpage
+\sect{12\quad A finite formula for every correction}{12\quad 任意阶修正项的有限公式}
+\bi{The expansions above involve sums over unbounded lags. We can perform these sums exactly. In Sections 12--15, $x$ marks the lag, $z$ stands for $1/n$, and $y=xz$. Write $v_0=b^*_{s,0}=1$ and let $v_j$ be as in Section 10.}
+{上文的展开含有对无穷多个滞后量的求和。这些和可以精确求出。在第 12 至 15 节中，用 $x$ 标记滞后量，令 $z$ 代表 $1/n$，$y=xz$。记 $v_0=b^*_{s,0}=1$，$v_j$ 沿用第 10 节的定义。}
+
+\key{Correction theorem}{修正项定理}
+\bi{For every $j\ge0$, both $v_j$ and $b^*_{s,j}$ are polynomials of degree exactly $2j$ in $s$. After multiplication by $\mu^{3j}$ they belong to $\mathbb Q[\rho,T,s]$. Before this multiplication, the leading coefficients are}
+{对任意 $j\ge0$，$v_j$ 和 $b^*_{s,j}$ 均为关于 $s$ 的恰好 $2j$ 次多项式。二者乘以 $\mu^{3j}$ 后都属于 $\mathbb Q[\rho,T,s]$。乘之前的最高次项系数为}
+\begin{equation}
+ [s^{2j}]v_j=[s^{2j}]b^*_{s,j}=\frac{\kappa^j}{j!},\qquad
+ \kappa=\frac{(1+2\rho)\mu^2-(1+3\rho+\rho^2)T}{2\mu^3}>0 .
+ \label{leading}
+\end{equation}
+
+\key{Summing over the marked part}{对标记部分求和}
+\bi{For a fixed lag $b$ and $n>2b$, a part of size $n-b$ is necessarily the unique maximum. Its multiplier in the polynomial recurrence for $c_n$ is obtained by treating the $c_m$ on the right as independent variables and differentiating with respect to $c_{n-b}$. Each monomial contains this variable at most once.}
+{固定滞后量 $b$ 并取 $n>2b$，则大小为 $n-b$ 的部分必为唯一最大部分。将 $c_n$ 递推式右端的各个 $c_m$ 视为独立变量，对 $c_{n-b}$ 求偏导，即得该部分的乘子。每个单项式至多含一次这个变量。}
+
+\bi{The derivative of \eqref{brecur} gives a factor $j$. Setting $h=k-1$ and $t=j-1$, its generating function in the lag for top index $\nu$ is}
+{对式 \eqref{brecur} 求导产生因子 $j$。令 $h=k-1$，$t=j-1$，则上标为 $\nu$ 时，按滞后量求和所得生成函数为}
+\begin{equation}
+\begin{aligned}
+ H_\nu(y)
+ &= (\nu+s)y\sum_{h\ge0}\binom{\nu}{h}y^h
+ \sum_{t\ge0}\frac{\up{h(\nu+s+1)+s+2}{t}}{t!}\,C(y)^t\\
+ &= (\nu+s)y B(y)^{s+2}\left(1+y B(y)^{\nu+s+1}\right)^\nu .
+\end{aligned}\label{head}
+\end{equation}
+\bi{Here the index of the desired coefficient is less than $\nu$. We used $B=(1-C)^{-1}$ and summed by the binomial theorem twice. Now differentiate $b_n-\sum_{i=1}^{n-1}c_i b_{n-i}$, expanding each $b_{n-i}$ by \eqref{brecur}. The resulting generating function, and its counterpart from \eqref{back}, are}
+{这里所取系数的下标小于 $\nu$。利用 $B=(1-C)^{-1}$ 并两次应用二项式定理即得上式。再对 $b_n-\sum_{i=1}^{n-1}c_i b_{n-i}$ 求导，其中 $b_{n-i}$ 均按式 \eqref{brecur} 展开。所得生成函数及式 \eqref{back} 对应的生成函数分别为}
+\begin{equation}
+\begin{aligned}
+ K(z,x)&=H_{1/z}(y)-\sum_{i\ge1}c_i y^i H_{1/z-i}(y)-(B(y)-1),\\
+ I(z,x)&=(1-C(y))^{1/z-2}=B(y)^{2-1/z},\qquad y=xz .
+\end{aligned}\label{raw}
+\end{equation}
+\bi{The term $-(B-1)$ accounts for differentiating $c_i$ itself, which gives $-[y^b]B(y)$ at lag $b\ge1$. In \eqref{back}, the derivative cancels $1/(t+1)$. Thus the coefficient of $x^b$ is the marked multiplier times $z^b$. For example, $[x]K=1+(s-1)z$, from the multiplier $n+s-1$ at lag one. We use these identities at each fixed lag as $n$ grows.}
+{对 $c_i$ 本身求导，在滞后量 $b\ge1$ 处给出 $-[y^b]B(y)$，总和为 $-(B-1)$。式 \eqref{back} 求导时因子 $1/(t+1)$ 被约去。因此 $x^b$ 的系数就是标记部分的乘子再乘 $z^b$。例如，$[x]K=1+(s-1)z$，源于滞后量为一时的乘子 $n+s-1$。这些等式只在固定滞后量且 $n$ 充分大时使用。}
+
+\newpage
+\sect{13\quad Restoring the factorials}{13\quad 恢复阶乘因子}
+\bi{Every $b_m,c_m$ for $m\ge1$ is a polynomial in $s$ of degree at most $m-1$. In \eqref{brecur}, a product of $j$ coefficients has degree at most $m-k-j$ by induction, and $W$ has degree at most $j$. This proves the assertion for $b_m$, then $c_m=b_m-\sum_{i=1}^{m-1}c_i b_{m-i}$ gives it for $c_m$.}
+{对 $m\ge1$，$b_m,c_m$ 都是 $s$ 的次数至多 $m-1$ 的多项式。在式 \eqref{brecur} 中，归纳假设给出 $j$ 个系数之积的次数至多为 $m-k-j$，而 $W$ 的次数至多为 $j$。这就证明了 $b_m$ 的结论，再由 $c_m=b_m-\sum_{i=1}^{m-1}c_i b_{m-i}$ 得到 $c_m$ 的结论。}
+
+\bi{Set $L=\log B(xz)$ and $T(x)=x\e^x$. For $i\ge0$, put $\Delta_i=L/z-x+(s+1-i)L$. Directly from \eqref{head},}
+{令 $L=\log B(xz)$，$T(x)=x\e^x$。对 $i\ge0$，置 $\Delta_i=L/z-x+(s+1-i)L$。由式 \eqref{head} 直接得到}
+\[
+\begin{aligned}
+ \frac{H_{1/z-i}(xz)}{\ph(x)}
+ &=(1+(s-i)z)\exp\big((s+2)L-T(x)\\[-2pt]
+ &\hspace{34mm}+(1/z-i)\log(1+zT(x)\e^{\Delta_i})\big),\\
+ \e^x I(z,x)&=\exp(x+2L-L/z).
+\end{aligned}
+\]
+\bi{The arguments of the exponentials on the right have zero constant term in $z$. Hence}
+{右侧各指数函数的自变量关于 $z$ 的常数项均为零。因此}
+\[
+ K=\ph(x)F+G,\qquad I=\e^{-x}J,\qquad
+ F,G,J\in\mathbb Q[x,T(x),s][[z]].
+\]
+\bi{The coefficient of $z^q$ in $F,G,J$ has $s$-degree at most $q$, since $[z^a]L$ has degree at most $a-1$ for $a>0$. To work through $z^q$ one only needs $B,C$ through index $q+1$.}
+{$F,G,J$ 的 $z^q$ 系数关于 $s$ 的次数至多为 $q$，因为当 $a>0$ 时，$[z^a]L$ 的次数至多为 $a-1$。计算至 $z^q$ 只需 $B,C$ 下标不超过 $q+1$ 的系数。}
+
+\bi{To apply the weights to $f_i(n)=n^{-i}$, take $\gamma=\alpha_s-i$. After removing $n^{-i}$, Sections 7 and 11 prescribe a common operation on $K$ and $I$. Multiply the coefficient of $x^b$ by}
+{对 $f_i(n)=n^{-i}$ 应用权重时，取 $\gamma=\alpha_s-i$。提出 $n^{-i}$ 后，第 7 和第 11 节给出对 $K,I$ 的同一种运算。把 $x^b$ 的系数乘以}
+\begin{equation}
+ \frac{(1-bz)^\gamma}{\prod_{a=0}^{b-1}(1-az)}
+ =\sum_{q\ge0} z^q\sum_{k=0}^q
+ (-1)^k\binom{\gamma}{k} b^k M_{q-k}(b),
+ \label{norm}
+\end{equation}
+\bi{then set $x=\rho$. Denote the operation by $\mathcal N_\gamma$. The polynomials $M_q$ come from the reciprocal product. Indeed $M_0=1$, $M_q(0)=0$ for $q>0$, and}
+{然后取 $x=\rho$，将这一运算记为 $\mathcal N_\gamma$。多项式 $M_q$ 来自乘积的倒数。具体地，$M_0=1$，$q>0$ 时 $M_q(0)=0$，且}
+\[
+ M_q(b+1)-M_q(b)=bM_{q-1}(b+1)\quad(q\ge1).
+\]
+\bi{Indefinite summation of a polynomial raises its degree by at most one, so $\deg M_q\le2q$. Thus multiplication by a polynomial in $b$ is implemented with $\theta=x\,\dd/\dd x$ in place of $b$. Differentiate before evaluating at $\rho$, keeping $\gamma$ constant. This is valid coefficientwise in $z$ because the functions of $x$ at each order are entire. The uniform tail estimates in Sections 7 and 11 justify using the fixed-lag expansions.}
+{多项式的离散求和使次数至多增加一，故 $\deg M_q\le2q$。因此，只需将关于 $b$ 的多项式中的 $b$ 换成 $\theta=x\,\dd/\dd x$。先求导再代入 $\rho$，求导时 $\gamma$ 视为常数。逐阶运算成立，因为每个 $z$ 系数都是关于 $x$ 的整函数。第 7 和第 11 节的一致尾项估计保证可使用固定滞后量的展开。}
+
+\newpage
+\sect{14\quad Polynomial dependence on the shift}{14\quad 修正项关于参数的多项式性质}
+\bi{Define the normalized responses}
+{定义归一化后的系数}
+\begin{equation}
+ R_{i,q}=[z^q]\mathcal N_{\alpha_s-i} K,\qquad
+ S_{i,q}=\e^\rho [z^q]\mathcal N_{\alpha_s-i} I .
+ \label{response}
+\end{equation}
+\bi{Here $R_{i,0}=S_{i,0}=1$ and $R_{i,1}=i\mu$ by \eqref{cancel}. By Section 13, $\mu^q R_{i,q}$ and $\mu^q S_{i,q}$ are in $\mathbb Q[\rho,T,s]$ with degree in $s$ at most $q$. Indeed, $\mu$ clears the denominator of $\alpha_s$, and the Euler derivatives stay in the indicated form since}
+{由式 \eqref{cancel} 有 $R_{i,0}=S_{i,0}=1$ 且 $R_{i,1}=i\mu$。由第 13 节，$\mu^q R_{i,q}$ 和 $\mu^q S_{i,q}$ 属于 $\mathbb Q[\rho,T,s]$，其关于 $s$ 的次数至多为 $q$。这是因为 $\mu$ 可消去 $\alpha_s$ 的分母，且欧拉微分保持所需的形式，具体有}
+\[
+ \theta T(x)=(1+x)T(x),\quad
+ \theta\ph(x)=(1+(1+x)T(x))\ph(x),\quad
+ \theta\e^{-x}=-x\e^{-x}.
+\]
+\bi{At $x=\rho$, we have $\ph(\rho)=1$ and the inverse factor $\e^{-\rho}$ cancels. The recursions of Sections 10 and 11 now read, for $j\ge1$,}
+{取 $x=\rho$ 时，$\ph(\rho)=1$，反演中出现的因子 $\e^{-\rho}$ 也被约去。于是对 $j\ge1$，第 10 和第 11 节的递推式可写成}
+\begin{equation}
+ v_j=-\frac{1}{j\mu}\sum_{i=0}^{j-1}v_i R_{i,j+1-i},
+ \qquad b^*_{s,j}=\sum_{i=0}^j v_i S_{i,j-i}.
+ \label{finite}
+\end{equation}
+\bi{The first identity follows by setting the coefficient of $n^{-j-1}$ in $\mathcal D V_j$ to zero. In the second identity the factor $\e^\rho$ in $S_{i,q}$ accounts for $K_s/U_s=\e^{-\rho}$. Both identities use only finite arithmetic at each order.}
+{第一式来自令 $\mathcal D V_j$ 的 $n^{-j-1}$ 系数为零。第二式中的归一化因子 $\e^\rho$ 来自 $K_s/U_s=\e^{-\rho}$。两式在每一阶都只涉及有限次运算。}
+
+\key{Denominator and degree}{分母与次数}
+\bi{Induct on $j$. A term of the first sum including the outer factor uses at most $3i+(j+1-i)+1\le3j$ powers of $1/\mu$ and has degree at most $2i+j+1-i\le2j$ in $s$. For the second sum the bounds are $3i+j-i\le3j$ and $2i+j-i\le2j$. Only $i=j-1$ in the first sum and $i=j$ in the second can reach degree $2j$.}
+{对 $j$ 作归纳。第一式的每项计入外面的因子后，$1/\mu$ 的幂次至多为 $3i+(j+1-i)+1\le3j$，关于 $s$ 的次数至多为 $2i+j+1-i\le2j$。第二式对应的上界为 $3i+j-i\le3j$ 及 $2i+j-i\le2j$。只有第一式的 $i=j-1$ 项与第二式的 $i=j$ 项可以达到 $2j$ 次。}
+
+\bi{The coefficient $[s^2] R_{i,2}$ is independent of $i$. Indeed in \eqref{norm} the replacement of $\alpha_s$ by $\alpha_s-i$ preserves the terms of highest possible degree. Setting $\kappa=-[s^2] R_{0,2}/\mu$ gives}
+{$[s^2] R_{i,2}$ 与 $i$ 无关，因为式 \eqref{norm} 中将 $\alpha_s$ 换成 $\alpha_s-i$ 不改变可能最高次的项。令 $\kappa=-[s^2] R_{0,2}/\mu$，即得}
+\[
+ [s^{2j}]b^*_{s,j}=[s^{2j}]v_j
+ =\frac{\kappa}{j}[s^{2j-2}]v_{j-1}.
+\]
+\bi{It remains to compute $\kappa$ and rule out cancellation. For orientation, the first correction, rounded to nine decimal places, is}
+{还需算出 $\kappa$ 并证明它不为零。例如，第一阶修正项的各系数四舍五入至小数点后九位为}
+\[
+ b^*_{s,1}\ \approx\ 0.354519277s^2+1.169631484s-3.054051112 .
+\]
+
+\newpage
+\sect{15\quad The leading coefficient cannot vanish}{15\quad 最高次项不会消失}
+\bi{For a series $\sum_{q\ge0}d_q(s) z^q$ with $\deg d_q\le q$, substitute $s=w/z$ and take the constant term in $z$. This is the series $\sum_q [s^q]d_q(s)\,w^q$. It respects products because there are no negative powers after substitution. This step extracts polynomial coefficients only. It does not assume any asymptotics for a varying shift.}
+{对于满足 $\deg d_q\le q$ 的级数 $\sum_{q\ge0}d_q(s)z^q$，代入 $s=w/z$ 并取 $z$ 的常数项，就得到 $\sum_q [s^q]d_q(s)\,w^q$。由于代入后不含负幂，该运算保持乘法。这里仅提取多项式系数，无需假设参数变化时的渐近性质。}
+
+\bi{Write $C(xz)=zY+O(z^2)$ under this substitution. Then $B(xz)=1+zY+O(z^2)$. In \eqref{brecur} the degree $m-1$ term of $b_m$ can come only from $k=1$ for $m>1$. Its weight has leading term $s^j/j!$. Thus, writing $g_m=[s^{m-1}]c_m=[s^{m-1}]b_m$ and $g_1=1$, we get}
+{在这一代入下写 $C(xz)=zY+O(z^2)$，于是 $B(xz)=1+zY+O(z^2)$。当 $m>1$ 时，式 \eqref{brecur} 中 $b_m$ 的 $m-1$ 次项只能来自 $k=1$，且相应权重的首项为 $s^j/j!$。记 $g_m=[s^{m-1}]c_m=[s^{m-1}]b_m$，其中 $g_1=1$，则}
+\[
+ g_m=\sum_{j=1}^{m-1}\frac1{j!}
+ \sum_{\substack{i_1+\cdots+i_j=m-1\\i_u\ge1}}\prod_{u=1}^j g_{i_u}
+ \quad(m>1),\qquad
+ Y=\sum_{m\ge1}g_m x^m w^{m-1}=x\exp(wY).
+\]
+\bi{In \eqref{raw} both deductions from $H_{1/z}$ are $O(z)$. The constant term in $H_{1/z}$ is}
+{在式 \eqref{raw} 中，从 $H_{1/z}$ 减去的两项都是 $O(z)$。而 $H_{1/z}$ 的常数项为}
+\[
+ (1+w)x\e^{wY}\exp\!\big(x\e^{(1+w)Y}\big)=(1+w)\ph(Y).
+\]
+\bi{Write $\lambda=[s]\alpha_s=\rho+1/\mu$. For each lag $b$, the factor on the left of \eqref{norm} now has constant term $\exp(-\lambda b w)$. For the series at each order in $w$, this replaces $x$ by $\rho\exp(-\lambda w)$ upon evaluation. Consequently}
+{记 $\lambda=[s]\alpha_s=\rho+1/\mu$。对任意滞后量 $b$，式 \eqref{norm} 左端因子的常数项为 $\exp(-\lambda b w)$。因此求值时将 $x$ 换成 $\rho\exp(-\lambda w)$，便有}
+\begin{equation}
+ \sum_{q\ge0}[s^q]R_{0,q}\,w^q=(1+w)\ph(Y),\qquad
+ Y=\rho\exp(w(Y-\lambda)).
+ \label{diagonal}
+\end{equation}
+\bi{All operations hold coefficientwise in $w$. Put $u=\log(Y/\rho)$, so $u'(0)=-1/\mu$ and $u''(0)=-2\rho/\mu$. The first two Euler derivatives of $\log\ph$ at $\rho$ are $\mu$ and $\sigma^2=(1+3\rho+\rho^2)T$. Thus the right side of \eqref{diagonal} has value one, first derivative zero, and second derivative equal to that of its logarithm at zero, namely}
+{以上等式对 $w$ 的每一阶都成立。取 $u=\log(Y/\rho)$，则 $u'(0)=-1/\mu$，$u''(0)=-2\rho/\mu$。$\log\ph$ 在 $\rho$ 处的一阶与二阶欧拉导数分别为 $\mu$ 和 $\sigma^2=(1+3\rho+\rho^2)T$。式 \eqref{diagonal} 右端在零点的值为一，一阶导数为零，故二阶导数等于其对数在零点的二阶导数，即}
+\[
+ -1-2\rho+\sigma^2/\mu^2=2[s^2]R_{0,2}.
+\]
+\bi{This gives \eqref{leading}. Indeed $(\mu-1)/\mu^2\le1/4$ implies $\sigma^2/\mu^2\le(1+3\rho+\rho^2)/(4(1+\rho))<1+2\rho$.}
+{这就给出式 \eqref{leading}。事实上，由 $(\mu-1)/\mu^2\le1/4$ 得 $\sigma^2/\mu^2\le(1+3\rho+\rho^2)/(4(1+\rho))<1+2\rho$。}\finish
